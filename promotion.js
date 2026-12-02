@@ -51,6 +51,7 @@
   }
 
   function closePopup(popup) {
+    popup.close();
     popup.remove();
   }
 
@@ -58,9 +59,14 @@
     if (!promotion || localStorage.getItem("dcs-age-verified") !== "yes") return;
     const seenKey = `dcs-promotion-seen-${promotion._id}-${promotion.updatedAt}`;
     if (localStorage.getItem(seenKey) === "yes" || document.getElementById("livePromotionPopup")) return;
+    const activeDialog = document.querySelector("dialog[open]");
+    if (activeDialog) {
+      activeDialog.addEventListener("close", showPopupAfterAgeGate, { once: true });
+      return;
+    }
     localStorage.setItem(seenKey, "yes");
 
-    const popup = document.createElement("div");
+    const popup = document.createElement("dialog");
     popup.id = "livePromotionPopup";
     popup.className = "promotion-popup";
     popup.setAttribute("role", "dialog");
@@ -83,7 +89,8 @@
       if (event.target === popup) closePopup(popup);
     });
     document.body.appendChild(popup);
-    popup.querySelector(".promotion-popup-close").focus();
+    popup.addEventListener("cancel", event => { event.preventDefault(); closePopup(popup); });
+    popup.showModal();
   }
 
   async function loadPromotion() {

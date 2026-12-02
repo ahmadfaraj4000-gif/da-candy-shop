@@ -4,36 +4,67 @@
     if (link.getAttribute("href") === page) link.setAttribute("aria-current", "page");
   });
 
-  document.querySelectorAll(".nav-toggle").forEach((button) => {
-    const header = button.closest(".site-header");
-    const nav = header && header.querySelector(".site-nav");
-    if (!header || !nav) return;
-    nav.id ||= "primary-navigation";
-    button.setAttribute("aria-controls", nav.id);
-
-    button.addEventListener("click", () => {
-      const isOpen = header.classList.toggle("nav-open");
-      button.setAttribute("aria-expanded", String(isOpen));
-      button.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-    });
-
-    nav.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        header.classList.remove("nav-open");
-        button.setAttribute("aria-expanded", "false");
-        button.setAttribute("aria-label", "Open menu");
-      }
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && header.classList.contains("nav-open")) {
-        header.classList.remove("nav-open");
-        button.setAttribute("aria-expanded", "false");
-        button.setAttribute("aria-label", "Open menu");
-        button.focus();
-      }
-    });
+  const mobile = window.matchMedia("(max-width: 920px)");
+  const header = document.querySelector(".site-header");
+  const button = header.querySelector(".nav-toggle");
+  const dialog = document.createElement("dialog");
+  dialog.id = "mobile-menu";
+  dialog.setAttribute("aria-label", "Site menu");
+  dialog.innerHTML = '<div class="menu-bar"><button type="button" class="menu-close" aria-label="Close menu"></button></div><div class="menu-scroll"></div>';
+  const bar = dialog.querySelector(".menu-bar");
+  const closeButton = bar.querySelector("button");
+  bar.prepend(header.querySelector(".brand").cloneNode(true));
+  const links = header.querySelector(".site-nav").cloneNode(true);
+  links.removeAttribute("id");
+  links.className = "menu-links";
+  dialog.querySelector(".menu-scroll").append(links);
+  document.body.append(dialog);
+  button.setAttribute("aria-controls", dialog.id);
+  let scrollPosition;
+  function closeMenu() {
+    if (!dialog.open) return;
+    dialog.close();
+    document.documentElement.classList.remove("menu-locked");
+    button.setAttribute("aria-expanded", "false");
+    window.scrollTo(scrollPosition);
+    button.focus({ preventScroll: true });
+  }
+  function alignMenu() {
+    const rect = button.getBoundingClientRect();
+    const logo = header.querySelector(".brand-logo").getBoundingClientRect();
+    dialog.style.setProperty("--close-y", rect.top + rect.height / 2 + "px");
+    dialog.style.setProperty("--close-x", rect.left + rect.width / 2 + "px");
+    dialog.style.setProperty("--logo-y", logo.top + "px");
+    dialog.style.setProperty("--logo-x", logo.left + "px");
+    dialog.style.setProperty("--logo-width", logo.width + "px");
+    dialog.style.setProperty("--bar-height", header.getBoundingClientRect().bottom + "px");
+  }
+  button.addEventListener("click", event => {
+    alignMenu();
+    scrollPosition = { left: scrollX, top: scrollY, behavior: "instant" };
+    dialog.classList.toggle("pointer-open", event.detail > 0);
+    document.documentElement.classList.add("menu-locked");
+    button.setAttribute("aria-expanded", "true");
+    dialog.showModal();
+    closeButton.focus({ preventScroll: true });
   });
+  closeButton.addEventListener("click", closeMenu);
+  dialog.addEventListener("cancel", event => { event.preventDefault(); closeMenu(); });
+  dialog.addEventListener("click", event => { if (event.target.closest("a")) closeMenu(); });
+  dialog.addEventListener("keydown", event => {
+    dialog.classList.remove("pointer-open");
+    if (event.key !== "Tab") return;
+    const items = dialog.querySelectorAll("a[href], button");
+    const current = Array.from(items).indexOf(document.activeElement);
+    const next = (current + (event.shiftKey ? -1 : 1) + items.length) % items.length;
+    event.preventDefault();
+    items[next].focus();
+  });
+  window.addEventListener("resize", () => {
+    if (!mobile.matches) closeMenu();
+    else if (dialog.open) alignMenu();
+  });
+  window.addEventListener("pagehide", closeMenu);
 
   const cartButton = document.getElementById("headerCart");
   const floatingAction = document.createElement(cartButton ? "button" : "a");
@@ -51,7 +82,6 @@
   document.body.classList.add("has-floating-action");
   document.body.appendChild(floatingAction);
 
-  const mobile = window.matchMedia("(max-width: 920px)");
   // Banner height changes can move scrollY through browser scroll anchoring.
   // Measure relative to its height so that resizing is not mistaken for a gesture.
   const bannerHeight = () => document.getElementById("livePromotionBanner")?.getBoundingClientRect().height || 0;

@@ -14,20 +14,21 @@
 
   function showPromo() {
     if (hasSeenPromo()) return;
-    if (document.querySelector(".age-gate") || document.querySelector(".flower-promo")) {
-      window.setTimeout(showPromo, 250);
+    const activeDialog = document.querySelector("dialog[open]");
+    if (activeDialog) {
+      activeDialog.addEventListener("close", showPromo, { once: true });
       return;
     }
 
     markPromoSeen();
-    const promo = document.createElement("div");
-    promo.className = "flower-promo";
+    const promo = document.createElement("dialog");
+    promo.className = "flower-promo promotion-popup";
     promo.setAttribute("role", "dialog");
     promo.setAttribute("aria-modal", "true");
     promo.setAttribute("aria-labelledby", "flowerPromoTitle");
     promo.innerHTML = `
-      <section class="flower-promo-panel">
-        <button class="flower-promo-close" type="button" aria-label="Close promotion">×</button>
+      <section class="flower-promo-panel promotion-popup-card">
+        <button class="flower-promo-close promotion-popup-close" type="button" aria-label="Close promotion">×</button>
         <img class="flower-promo-logo" src="assets/logos/da-candy-shop-logo.webp" alt="Da Candy Shop" />
         <p class="eyebrow">New Customer Special</p>
         <h2 id="flowerPromoTitle">Free gram for new customers</h2>
@@ -37,7 +38,9 @@
     `;
     document.body.appendChild(promo);
 
-    const close = () => promo.remove();
+    promo.showModal();
+    const close = () => { promo.close(); promo.remove(); };
+    promo.addEventListener("cancel", event => { event.preventDefault(); close(); });
     promo.querySelector(".flower-promo-close").addEventListener("click", close);
     promo.querySelector(".flower-promo-shop").addEventListener("click", () => {
       close();
@@ -45,11 +48,6 @@
     });
     promo.addEventListener("click", event => {
       if (event.target === promo) close();
-    });
-    document.addEventListener("keydown", function onKeydown(event) {
-      if (event.key !== "Escape") return;
-      close();
-      document.removeEventListener("keydown", onKeydown);
     });
   }
 
