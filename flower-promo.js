@@ -29,10 +29,8 @@
     promo.innerHTML = `
       <section class="flower-promo-panel promotion-popup-card">
         <button class="flower-promo-close promotion-popup-close" type="button" aria-label="Close promotion">×</button>
-        <img class="flower-promo-logo" src="assets/logos/da-candy-shop-logo.webp" alt="Da Candy Shop" />
-        <p class="eyebrow">New Customer Special</p>
         <h2 id="flowerPromoTitle">Free gram for new customers</h2>
-        <p>Place your first pickup order and ask the counter about the new customer free gram.</p>
+        <p>Ask at the counter when you pick up your first order.</p>
         <button class="btn primary full flower-promo-shop" type="button">Shop Flower</button>
       </section>
     `;

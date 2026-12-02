@@ -564,14 +564,22 @@ dialog.age-gate, dialog.promotion-popup {
 }
 dialog.age-gate::backdrop, dialog.promotion-popup::backdrop { background: rgba(2, 3, 2, .9); }
 html:has(.age-gate[open], .promotion-popup[open]), html.menu-locked { overflow: hidden; }
-.age-gate-panel, .promotion-popup-card { border: 0; background: #151915; }
-.age-gate-brand { margin: 0; border: 0; }
+.age-gate-panel, .promotion-popup-card {
+  width: min(100%, 430px); gap: 16px; padding: clamp(24px, 4vw, 36px);
+  border: 0; background: var(--surface); text-align: center;
+}
+.age-gate-panel h2, .promotion-popup-card h2 {
+  max-width: none; padding: 0; margin: 0;
+  font-size: clamp(1.65rem, 4vw, 2rem); line-height: 1.15;
+}
+.promotion-popup-card { padding-top: 46px; }
+.promotion-popup-card > p { margin: 0; }
+.age-gate-actions, .promotion-popup-actions { grid-template-columns: 1fr; gap: 6px; margin: 0; }
 .age-gate-panel h2:focus { outline: none; }
-.flower-promo-logo { width: 112px; height: auto; object-fit: contain; }
 :is(.age-gate,.promotion-popup) :is(.btn,.promotion-popup-close) {
   appearance: none; border: 0; box-shadow: none; transform: none;
 }
-:is(.age-gate,.promotion-popup) .btn.ghost { background: #282e28; }
+:is(.age-gate,.promotion-popup) .btn.ghost { background: transparent; color: var(--muted); }
 .promotion-popup-close { background: transparent; }
 :is(.age-gate,.promotion-popup) :is(button,a):focus-visible { outline: 2px solid white; outline-offset: 2px; }
 @media (max-width: 920px) {
@@ -583,21 +591,21 @@ html:has(.age-gate[open], .promotion-popup[open]), html.menu-locked { overflow: 
 }
 #mobile-menu {
   position: fixed; inset: 0; margin: 0; padding: 0; width: 100%; height: 100dvh;
-  max-width: none; max-height: none; border: 0; color-scheme: light; color: #151915; background: white;
+  max-width: none; max-height: none; border: 0; color-scheme: dark; color: var(--text); background: var(--bg);
 }
 #mobile-menu[open] { display: grid; grid-template-rows: var(--bar-height) minmax(0,1fr); }
-#mobile-menu::backdrop { background: white; }
+#mobile-menu::backdrop { background: var(--bg); }
 .menu-bar { position: relative; }
 .menu-bar .brand { position: absolute; top: var(--logo-y); left: var(--logo-x); }
 .menu-bar .brand-logo { width: var(--logo-width); }
 .menu-close {
   position: absolute; top: var(--close-y); left: var(--close-x); transform: translate(-50%,-50%);
-  width: 44px; height: 44px; padding: 0; appearance: none; border: 0; background: transparent; box-shadow: none; cursor: pointer; color: #151915;
+  width: 44px; height: 44px; padding: 0; appearance: none; border: 0; background: transparent; box-shadow: none; cursor: pointer; color: var(--text);
 }
 .menu-close::before, .menu-close::after { content: ''; position: absolute; left: 10px; top: 21px; width: 24px; height: 2px; background: currentColor; transform: rotate(45deg); }
 .menu-close::after { transform: rotate(-45deg); }
 #mobile-menu.pointer-open .menu-close:focus { outline: none; }
-#mobile-menu:not(.pointer-open) :focus { outline: 2px solid #174b37; outline-offset: 2px; }
+#mobile-menu:not(.pointer-open) :focus { outline: 2px solid var(--brand-green); outline-offset: 2px; }
 .menu-scroll { display: flex; flex-direction: column; overflow: auto; overscroll-behavior: contain; padding: 12px 20px max(20px,env(safe-area-inset-bottom)); }
 .menu-links { margin: auto; display: grid; justify-items: center; gap: clamp(4px,2vh,16px); }
 .menu-links a { display: grid; place-items: center; min-height: 44px; padding-inline: 10px; font-size: clamp(24px,4vw,32px); font-weight: 700; text-decoration: none; }
