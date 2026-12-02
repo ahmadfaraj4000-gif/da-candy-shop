@@ -79,6 +79,17 @@
     floatingAction.href = "flower.html";
     floatingAction.textContent = "Order Online";
   }
+  const menuAction = document.createElement(cartButton ? "button" : "a");
+  menuAction.className = "menu-primary";
+  if (cartButton) {
+    menuAction.type = "button";
+    menuAction.textContent = "View Cart";
+    menuAction.addEventListener("click", () => { closeMenu(); cartButton.click(); });
+  } else {
+    menuAction.href = floatingAction.href;
+    menuAction.textContent = floatingAction.textContent;
+  }
+  links.append(menuAction);
   document.body.classList.add("has-floating-action");
   document.body.appendChild(floatingAction);
 

@@ -634,3 +634,19 @@ html:has(.age-gate[open], .promotion-popup[open]), html.menu-locked { overflow: 
 .menu-links { margin: auto; display: grid; justify-items: center; gap: clamp(4px,2vh,16px); }
 .menu-links a { display: grid; place-items: center; min-height: 44px; padding-inline: 10px; font-size: clamp(24px,4vw,32px); font-weight: 700; text-decoration: none; }
 @media (hover: hover) { .menu-links a:hover { text-decoration: underline; text-underline-offset: .25em; } }
+
+
+#mobile-menu .menu-links a { text-decoration: none; text-underline-offset: .2em; text-decoration-thickness: 1px; text-decoration-skip-ink: auto; }
+#mobile-menu .menu-links a:not(.menu-primary):hover { text-decoration: none; }
+@media (hover: hover) {
+  #mobile-menu .menu-links a:not(.menu-primary):hover { text-decoration: underline; text-underline-offset: .2em; }
+}
+#mobile-menu .menu-links .menu-primary:is(a,button) {
+  display: inline-grid; place-items: center; justify-self: center; align-self: center;
+  width: fit-content; max-width: 100%; min-height: 44px; box-sizing: border-box;
+  padding: 6px 20px; margin-top: 8px; border: 0; border-radius: 999px;
+  background: var(--brand-green); color: #101010 !important; text-align: center; white-space: normal;
+  overflow-wrap: anywhere; text-decoration: none !important; box-shadow: none;
+}
+#mobile-menu .menu-links .menu-primary:is(:hover,:active) { background: color-mix(in srgb, var(--brand-green) 87%, black); }
+#mobile-menu .menu-links button.menu-primary { font-family: inherit; font-size: clamp(24px,4vw,32px); font-weight: 700; line-height: inherit; cursor: pointer; }
