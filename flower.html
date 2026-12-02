@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Flower | Da Candy Shop</title>
-    <link rel="stylesheet" href="styles.css?v=20261201-dark-menu" />
+    <link rel="stylesheet" href="styles.css?v=20261201-weight-picker" />
   </head>
   <body>
     <header class="site-header flower-header">
@@ -504,11 +504,11 @@
               const pickupPrice = priceForWeight(item, weight.key);
               const weightOptionsMarkup = weightOptions.map(option => {
                 const optionPrice = priceForWeight(item, option.key);
-                return `<option value="${option.key}" ${option.key === weight.key ? "selected" : ""} ${optionPrice > 0 ? "" : "disabled"}>${option.label} &mdash; ${optionPrice > 0 ? money(optionPrice) : "Price pending"}</option>`;
+                return `<label class="weight-option"><input type="radio" name="weight-${item.id}" data-weight-for="${item.id}" value="${option.key}" ${option.key === weight.key ? "checked" : ""} ${optionPrice > 0 ? "" : "disabled"}><span>${option.label}</span><span>${optionPrice > 0 ? money(optionPrice) : "Price pending"}</span></label>`;
               }).join("");
               const promoted = liveFlowerPromotion && isPromotionItemEligible(liveFlowerPromotion, { inventoryId: item._id, price: pickupPrice, quantity: 1 });
               const promoBadge = promoted ? `<span class="product-promo-badge">${promotionLabel(liveFlowerPromotion)}</span>` : "";
-              return `<article class="product-card strain-card ${promoted ? "promoted-flower-card" : ""}">${promoBadge}<div class="product-art ${(item.strainType || "hybrid").toLowerCase()}"><img src="${item.image}" alt="${item.name} strain" /></div><div class="card-top"><span class="badge">${item.strainType}</span><span class="stock-pill">${stockText}</span></div><h3>${item.name}</h3><p>${item.description}</p><div class="strain-price-row"><strong>${money(pickupPrice)}</strong><span>${item.potency}</span></div><label class="card-weight-control">Weight <select class="card-weight-select" data-weight-for="${item.id}">${weightOptionsMarkup}</select></label><div class="specs"><span>${weight.shortLabel}</span><span>${item.potency} Potency</span></div><div class="card-order-row"><label>Qty <input id="qty-${item.id}" type="number" min="1" value="1" ${isAvailable ? "" : "disabled"} /></label><button class="btn small" data-id="${item.id}" ${isAvailable ? "" : "disabled"}>${isAvailable ? "Add to Cart" : "Unavailable"}</button></div></article>`;
+              return `<article class="product-card strain-card ${promoted ? "promoted-flower-card" : ""}">${promoBadge}<div class="product-art ${(item.strainType || "hybrid").toLowerCase()}"><img src="${item.image}" alt="${item.name} strain" /></div><div class="card-top"><span class="badge">${item.strainType}</span><span class="stock-pill">${stockText}</span></div><h3>${item.name}</h3><p>${item.description}</p><div class="strain-price-row"><strong>${money(pickupPrice)}</strong><span>${item.potency}</span></div><div class="card-weight-control"><span>Weight</span><details class="weight-picker" name="flower-weight-pickers"><summary id="weight-trigger-${item.id}" aria-label="Weight: ${weight.label}, ${money(pickupPrice)}">${weight.label} &mdash; ${money(pickupPrice)}</summary><fieldset><legend class="sr-weight-label">Choose weight</legend>${weightOptionsMarkup}</fieldset></details></div><div class="specs"><span>${weight.shortLabel}</span><span>${item.potency} Potency</span></div><div class="card-order-row"><label>Qty <input id="qty-${item.id}" type="number" min="1" value="1" ${isAvailable ? "" : "disabled"} /></label><button class="btn small" data-id="${item.id}" ${isAvailable ? "" : "disabled"}>${isAvailable ? "Add to Cart" : "Unavailable"}</button></div></article>`;
             }).join("")
           : "<div class=\"state-card glass\">No strains are currently available.</div>";
       }
@@ -517,6 +517,23 @@
         if (!id) return;
         selectedWeights.set(id, event.target.value);
         render();
+        document.getElementById("weight-trigger-" + id)?.focus({ preventScroll: true });
+      });
+      document.addEventListener("click", event => {
+        const open = flowerGrid.querySelector(".weight-picker[open]");
+        if (!open) return;
+        if (!open.contains(event.target)) open.open = false;
+        else if (event.target.matches("input:checked")) {
+          open.open = false;
+          open.querySelector("summary").focus({ preventScroll: true });
+        }
+      });
+      flowerGrid.addEventListener("keydown", event => {
+        const open = event.target.closest(".weight-picker[open]");
+        if (event.key === "Escape" && open) {
+          open.open = false;
+          open.querySelector("summary").focus();
+        }
       });
       flowerGrid.addEventListener("click", event => {
         const id = event.target.dataset.id;

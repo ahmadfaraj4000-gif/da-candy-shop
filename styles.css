@@ -170,8 +170,21 @@ input:focus, select:focus, textarea:focus { border-color: var(--brand-green); bo
 .stock-pill { color: var(--accent); font-weight: 750; }
 .specs { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 .2rem; }
 .specs span, .payment-due { width: fit-content; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: rgba(255,255,255,.025); font-size: .68rem; font-weight: 750; }
-.card-weight-control { margin: 0 .2rem; }
-.card-weight-control select { min-height: 44px; }
+.card-weight-control { display: grid; gap: .45rem; margin: 0 .2rem; color: var(--muted); font-size: .74rem; font-weight: 800; }
+.weight-picker { color: var(--text); background: #090c09; border: 1px solid var(--line); border-radius: 8px; }
+.weight-picker summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: .6rem .8rem; cursor: pointer; list-style: none; font-size: 1rem; font-weight: 500; }
+.weight-picker summary::-webkit-details-marker { display: none; }
+.weight-picker summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.weight-picker[open] summary::after { transform: rotate(225deg); }
+.weight-picker fieldset { margin: 0; padding: .25rem; border: 0; border-top: 1px solid var(--line); }
+.sr-weight-label { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.weight-option { display: grid; grid-template-columns: 18px 1fr auto; align-items: center; gap: .6rem; min-height: 44px; padding: .45rem .55rem; border-radius: 5px; color: var(--text); font-size: .92rem; font-weight: 500; cursor: pointer; }
+.weight-option input { appearance: none; width: 16px; min-height: 0; height: 16px; padding: 0; margin: 0; border-radius: 50%; border: 1px solid var(--muted); }
+.weight-option input:checked { border: 5px solid var(--brand-green); }
+.weight-option:has(:checked) { color: var(--brand-green); background: var(--accent-soft); }
+.weight-option:has(:disabled) { color: var(--muted); cursor: default; }
+.weight-option:focus-within { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (hover: hover) { .weight-option:hover:not(:has(:disabled)) { background: var(--soft); } }
 .card-order-row { display: grid; grid-template-columns: 86px minmax(0,1fr); align-items: end; gap: .55rem; margin: .25rem .2rem .2rem; }
 .card-order-row input { height: 47px; min-height: 47px; }
 .card-order-row .btn { width: 100%; height: 47px; min-height: 47px; margin: 0; }
