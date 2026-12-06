@@ -722,3 +722,44 @@ html:has(.age-gate[open], .promotion-popup[open]), html.menu-locked { overflow: 
   text-decoration-thickness: 2px;
   text-underline-offset: .2em;
 }
+
+#mobile-menu[open] .menu-credit {
+  box-sizing: border-box;
+  flex: none;
+  width: min(84vw, 100%);
+  margin: clamp(12px, calc(10dvh - 38px), 44px) auto 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  padding: 4px 0 0;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: center;
+  white-space: nowrap;
+}
+#mobile-menu[open] .menu-credit span { color: var(--muted); }
+#mobile-menu[open] .menu-credit a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  vertical-align: baseline;
+}
+@media (hover: hover) {
+  #mobile-menu[open] .menu-credit a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+  }
+}
+#mobile-menu[open] .menu-credit a:focus-visible {
+  outline: 2px solid var(--brand-green);
+  outline-offset: 2px;
+}
