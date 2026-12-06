@@ -593,6 +593,9 @@ blockquote span { color: var(--muted); font-size: .8rem; }
 }
 .cart-preview[open] { display: block; }
 .cart-preview > * + * { margin-top: 1rem; }
+@media (min-width: 921px) {
+  .cart-preview { top: 50%; bottom: auto; transform: translateY(-50%); }
+}
 .cart-preview::backdrop { background: rgba(2,3,2,.8); }
 .cart-preview-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .cart-preview-heading h2 { margin: 0; font-size: 2rem; outline: none; }
