@@ -785,3 +785,14 @@ html:has(.age-gate[open], .promotion-popup[open]), html.menu-locked { overflow: 
 }
 #mobile-menu[open] .menu-close:focus-visible { color: var(--brand-green); }
 #mobile-menu[open] .menu-close:focus-visible::before, #mobile-menu[open] .menu-close:focus-visible::after { height: 3px; }
+
+/* Desktop navigation hover follows RentMeCT's text-color treatment. */
+@media (min-width: 921px) and (hover: hover) and (pointer: fine) {
+  :is(header .site-nav > a):hover:not(:focus-visible) {
+    color: var(--gold, #f0d853) !important;
+    background: transparent !important;
+    text-decoration: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+}
