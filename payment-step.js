@@ -1,5 +1,5 @@
 import { attemptKey, backend, cartKey, closeAttempt, convex, draftKey, money, post, read, write } from './checkout-client.js';
-import { mountPayment } from './storefront-payment.js?v=total-focus-1';
+import { mountPayment } from './storefront-payment.js?v=checkout-skeleton-1';
 
 const params = new URLSearchParams(location.search);
 const flow = params.get('flow') === 'counter' ? 'counter' : 'pickup';
@@ -13,6 +13,11 @@ const retry = document.querySelector('#retryCheckout');
 const previousPage = pickup ? 'pickup.html' : 'landing-page.html';
 back.href = previousPage;
 back.textContent = pickup ? 'Back to pickup' : 'Back to amount';
+const stack = document.querySelector('.payment-stack');
+function finishLoading() {
+  stack.setAttribute('aria-busy', 'false');
+  document.querySelector('#checkoutSkeleton').hidden = true;
+}
 let busy = false;
 function setBusy(value) {
   busy = value;
@@ -32,12 +37,15 @@ back.addEventListener('click', async event => {
 });
 retry.onclick = () => location.reload();
 function showError(error) {
+  if (stack.getAttribute('aria-busy') === 'true') document.querySelector('#cardCheckout').hidden = true;
+  finishLoading();
   message.textContent = error.message || 'Unable to load checkout.';
   message.classList.add('card-error');
   retry.hidden = false;
   message.focus();
 }
 async function verify(sessionId) {
+  finishLoading();
   const orderId = params.get('orderId') || attempt?.orderId;
   const checkoutToken = attempt?.token;
   const url = new URL(location.href);
@@ -80,6 +88,7 @@ async function start() {
   if (params.has('session_id')) return verify(params.get('session_id'));
   if (attempt?.received) return verify(attempt.sessionId);
   if (!attempt?.details) {
+    finishLoading();
     message.textContent = pickup ? 'Choose your cart and pickup details to start checkout.' : 'Enter an amount to start your payment.';
     return;
   }
@@ -94,8 +103,9 @@ async function start() {
   const session = await post(backend + endpoint, { ...(pickup ? { orderId: attempt.orderId } : details), checkoutToken, presentation: 'elements' });
   attempt.sessionId = session.sessionId;
   write(key, attempt);
-  message.textContent = '';
   await mountPayment(session, id => verify(id).catch(showError), setBusy);
+  finishLoading();
+  if (!session.complete) message.textContent = '';
 }
 start().catch(showError);
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });

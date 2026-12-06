@@ -5,7 +5,6 @@ export async function mountPayment(session, verify, setBusy) {
   if (session.complete) return verify(session.sessionId);
   panel.hidden = false;
   pay.disabled = true;
-  message.textContent = 'Loading secure card fields…';
   const css = getComputedStyle(document.documentElement);
   const color = (name, fallback) => css.getPropertyValue(name).trim() || fallback;
   const total = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(session.amountInCents / 100);
@@ -40,9 +39,24 @@ export async function mountPayment(session, verify, setBusy) {
       }
     }
   });
-  checkout.createPaymentElement().mount(panel.querySelector('[data-fields]'));
-  const result = await checkout.loadActions();
-  if (result.type !== 'success') throw new Error(result.error.message);
+  const element = checkout.createPaymentElement();
+  let timeout;
+  const ready = new Promise((resolve, reject) => {
+    element.on('ready', resolve);
+    element.on('loaderror', event => reject(new Error(event.error?.message || 'Payment fields could not load.')));
+    timeout = setTimeout(() => reject(new Error('Payment fields took too long to load. Please try again.')), 45000);
+  });
+  element.mount(panel.querySelector('[data-fields]'));
+  let actions;
+  try {
+    [actions] = await Promise.all([checkout.loadActions().then(result => {
+      if (result.type !== 'success') throw new Error(result.error.message);
+      return result.actions;
+    }), ready]);
+  } finally {
+    clearTimeout(timeout);
+  }
+  panel.inert = false;
   const email = panel.querySelector('input[type=email]');
   pay.textContent = 'Pay ' + total;
   message.textContent = '';
@@ -57,7 +71,7 @@ export async function mountPayment(session, verify, setBusy) {
     message.textContent = 'Confirming payment…';
     let confirmed = false;
     try {
-      const outcome = await result.actions.confirm({ email: email.value.trim(), redirect: 'if_required' });
+      const outcome = await actions.confirm({ email: email.value.trim(), redirect: 'if_required' });
       if (outcome.type === 'error') throw new Error(outcome.error.message);
       confirmed = true;
       await verify(session.sessionId);

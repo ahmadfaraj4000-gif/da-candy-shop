@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Payment | Da Candy Shop</title>
-  <link rel="stylesheet" href="styles.css?v=checkout-fields-4">
+  <link rel="stylesheet" href="styles.css?v=checkout-skeleton-1">
 </head>
 <body class="checkout-page">
   <header class="checkout-brand"><a href="flower.html" aria-label="Da Candy Shop"><img width="78" height="32" src="assets/logos/da-candy-shop-logo.webp" alt="Da Candy Shop"></a>
@@ -12,8 +12,15 @@
   </header>
   <main class="payment-step">
     <h1 id="stepTitle">Payment</h1>
-    <div id="paymentStatus" class="step-message" role="status" tabindex="-1">Loading checkout…</div>
-        <form id="cardCheckout" class="card-checkout" aria-labelledby="cardHeading" hidden>
+    <div id="paymentStatus" class="step-message" role="status" tabindex="-1"><span class="checkout-sr-only">Loading checkout</span></div>
+    <div class="payment-stack" aria-busy="true">
+      <div id="checkoutSkeleton" class="card-checkout checkout-skeleton" aria-hidden="true">
+        <div class="card-checkout-head"><i></i><i></i></div>
+        <i class="ghost-label"></i><i class="ghost-field"></i>
+        <div class="ghost-methods"><i></i><i></i><i></i></div>
+        <i class="ghost-pay"></i>
+      </div>
+        <form id="cardCheckout" class="card-checkout" aria-labelledby="cardHeading" inert hidden>
           <div class="card-checkout-head">
             <h2 id="cardHeading">Total due</h2>
             <strong data-amount></strong>
@@ -25,10 +32,11 @@
           <button type="submit" class="btn primary full" data-pay disabled>Pay</button>
 
         </form>
+    </div>
     <button id="retryCheckout" type="button" class="btn ghost full" hidden>Try again</button>
     <a id="receiptDone" class="btn primary full" href="flower.html" hidden>Done</a>
   </main>
   <script src="https://js.stripe.com/endive/stripe.js" defer></script>
-  <script type="module" src="payment-step.js?v=total-focus-1"></script>
+  <script type="module" src="payment-step.js?v=checkout-skeleton-1"></script>
 </body>
 </html>
