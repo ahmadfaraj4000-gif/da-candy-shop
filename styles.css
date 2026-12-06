@@ -314,6 +314,9 @@ blockquote span { color: var(--muted); font-size: .8rem; }
 .link-logo-card { display: grid; width: 190px; min-height: 98px; place-items: center; margin-bottom: .75rem; border-bottom: 1px solid var(--line); }
 .link-logo { width: 170px; height: auto; }
 .link-landing h1 { font-size: clamp(3.6rem,8vw,5.8rem); }
+@media (min-width: 921px) {
+  .modern-pay-page h1 { font-size: 2.5rem; }
+}
 .link-landing-panel > p { max-width: 480px; margin-bottom: 0; }
 .landing-nav-buttons { display: grid; gap: .55rem; width: 100%; margin: .5rem 0; }
 .landing-nav-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .65rem 1rem; border: 1px solid transparent; border-radius: 999px; color: var(--muted); font-size: .95rem; font-weight: 700; transition: background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease; }
