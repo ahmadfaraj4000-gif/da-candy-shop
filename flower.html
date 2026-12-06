@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Flower | Da Candy Shop</title>
-    <link rel="stylesheet" href="styles.css?v=a5176ef9f2c3" />
+    <link rel="stylesheet" href="styles.css?v=bda884a39071" />
   </head>
   <body>
     <header class="site-header flower-header">
@@ -23,50 +23,59 @@
       </button>
     </header>
     <main>
-      <section class="section shop-layout flower-menu-shell">
-        <div class="section-heading wide">
-          <h1>Find your flower.</h1>
-          <p class="tagline">Browse what&rsquo;s available now, build your bag, and schedule a Hartford pickup.</p>
+      <section class="section flower-menu-shell" aria-label="Flower catalog">
+        <form class="flower-filters" id="flowerFilters" aria-label="Flower filters">
+          <details class="weight-picker filter-picker" name="flower-filters">
+            <summary><span><small>Type</small><strong>All types</strong></span></summary>
+            <fieldset>
+              <legend class="sr-weight-label">Type</legend>
+              <label class="weight-option"><input type="radio" name="flowerType" value="" checked><span>All types</span></label>
+              <label class="weight-option"><input type="radio" name="flowerType" value="Indica"><span>Indica</span></label>
+              <label class="weight-option"><input type="radio" name="flowerType" value="Sativa"><span>Sativa</span></label>
+              <label class="weight-option"><input type="radio" name="flowerType" value="Hybrid"><span>Hybrid</span></label>
+            </fieldset>
+          </details>
+          <details class="weight-picker filter-picker" name="flower-filters">
+            <summary><span><small>Sort By</small><strong>Most Popular</strong></span></summary>
+            <fieldset>
+              <legend class="sr-weight-label">Sort By</legend>
+              <label class="weight-option"><input type="radio" name="flowerSort" value="popular" checked><span>Most Popular</span></label>
+              <label class="weight-option"><input type="radio" name="flowerSort" value="potency"><span>Highest Potency</span></label>
+              <label class="weight-option"><input type="radio" name="flowerSort" value="low"><span>Lowest Price</span></label>
+              <label class="weight-option"><input type="radio" name="flowerSort" value="high"><span>Highest Price</span></label>
+            </fieldset>
+          </details>
+        </form>
+        <div class="promo-spinner" aria-live="polite" hidden>
+          <div class="promo-spinner-copy">
+            <strong>Spin to win</strong>
+            <span>Chance to win Free 1g, 10% off, 50% off, Free 1/8th, or the mythical 100% off. Purchase required to claim any reward. One spin per phone number per week.</span>
+          </div>
+          <div class="promo-wheel-wrap">
+            <div id="promoWheel" class="promo-wheel">
+              <svg viewBox="0 0 200 200" role="img" aria-label="Prize wheel with Good Luck, 10% Off, Free 1g, 50% Off, Free 1/8th, and 100% Off sections">
+                <path class="promo-slice promo-slice-good" d="M100 100 L100.00 8.00 A92 92 0 0 1 179.67 54.00 Z" />
+                <path class="promo-slice promo-slice-discount" d="M100 100 L179.67 54.00 A92 92 0 0 1 179.67 146.00 Z" />
+                <path class="promo-slice promo-slice-free" d="M100 100 L179.67 146.00 A92 92 0 0 1 100.00 192.00 Z" />
+                <path class="promo-slice promo-slice-fifty" d="M100 100 L100.00 192.00 A92 92 0 0 1 20.33 146.00 Z" />
+                <path class="promo-slice promo-slice-eighth" d="M100 100 L20.33 146.00 A92 92 0 0 1 20.33 54.00 Z" />
+                <path class="promo-slice promo-slice-hundred" d="M100 100 L20.33 54.00 A92 92 0 0 1 100.00 8.00 Z" />
+                <circle class="promo-wheel-rim" cx="100" cy="100" r="92" />
+                <circle class="promo-wheel-inner-ring" cx="100" cy="100" r="45" />
+                <circle class="promo-wheel-center" cx="100" cy="100" r="23" />
+                <text class="promo-wheel-label promo-wheel-label-good" x="129" y="47"><tspan x="129" dy="0">Good</tspan><tspan x="129" dy="10">Luck</tspan><tspan x="129" dy="10">Next Time</tspan></text>
+                <text class="promo-wheel-label promo-wheel-label-discount" x="158" y="100">10% Off</text>
+                <text class="promo-wheel-label promo-wheel-label-free" x="129" y="150.2"><tspan x="129" dy="0">Free</tspan><tspan x="129" dy="15">1g</tspan></text>
+                <text class="promo-wheel-label promo-wheel-label-fifty" x="71" y="150.2">50%</text>
+                <text class="promo-wheel-label promo-wheel-label-eighth" x="42" y="100"><tspan x="42" dy="0">Free</tspan><tspan x="42" dy="12">1/8</tspan></text>
+                <text class="promo-wheel-label promo-wheel-label-hundred" x="71" y="49.8">100%</text>
+              </svg>
+            </div>
+            <span class="promo-pointer" aria-hidden="true"></span>
+          </div>
+          <button id="promoSpinButton" class="btn small full" type="button">Spin</button>
+          <p id="promoSpinMessage" class="promo-spin-message">Wins attach to your order number automatically.</p>
         </div>
-        <aside class="filter-panel glass">
-          <div class="filter-title">
-            <span>Browse</span>
-            <strong>Filter the shelf</strong>
-          </div>
-          <label>Search <input id="flowerSearch" type="search" placeholder="Search strains" /></label>
-          <label>Type <select id="flowerType"><option value="">All</option><option>Indica</option><option>Sativa</option><option>Hybrid</option></select></label>
-          <label>Sort By <select id="flowerSort"><option value="popular">Most Popular</option><option value="potency">Highest Potency</option><option value="low">Lowest Price</option><option value="high">Highest Price</option></select></label>
-          <div class="promo-spinner" aria-live="polite" hidden>
-            <div class="promo-spinner-copy">
-              <strong>Spin to win</strong>
-              <span>Chance to win Free 1g, 10% off, 50% off, Free 1/8th, or the mythical 100% off. Purchase required to claim any reward. One spin per phone number per week.</span>
-            </div>
-            <div class="promo-wheel-wrap">
-              <div id="promoWheel" class="promo-wheel">
-                <svg viewBox="0 0 200 200" role="img" aria-label="Prize wheel with Good Luck, 10% Off, Free 1g, 50% Off, Free 1/8th, and 100% Off sections">
-                  <path class="promo-slice promo-slice-good" d="M100 100 L100.00 8.00 A92 92 0 0 1 179.67 54.00 Z" />
-                  <path class="promo-slice promo-slice-discount" d="M100 100 L179.67 54.00 A92 92 0 0 1 179.67 146.00 Z" />
-                  <path class="promo-slice promo-slice-free" d="M100 100 L179.67 146.00 A92 92 0 0 1 100.00 192.00 Z" />
-                  <path class="promo-slice promo-slice-fifty" d="M100 100 L100.00 192.00 A92 92 0 0 1 20.33 146.00 Z" />
-                  <path class="promo-slice promo-slice-eighth" d="M100 100 L20.33 146.00 A92 92 0 0 1 20.33 54.00 Z" />
-                  <path class="promo-slice promo-slice-hundred" d="M100 100 L20.33 54.00 A92 92 0 0 1 100.00 8.00 Z" />
-                  <circle class="promo-wheel-rim" cx="100" cy="100" r="92" />
-                  <circle class="promo-wheel-inner-ring" cx="100" cy="100" r="45" />
-                  <circle class="promo-wheel-center" cx="100" cy="100" r="23" />
-                  <text class="promo-wheel-label promo-wheel-label-good" x="129" y="47"><tspan x="129" dy="0">Good</tspan><tspan x="129" dy="10">Luck</tspan><tspan x="129" dy="10">Next Time</tspan></text>
-                  <text class="promo-wheel-label promo-wheel-label-discount" x="158" y="100">10% Off</text>
-                  <text class="promo-wheel-label promo-wheel-label-free" x="129" y="150.2"><tspan x="129" dy="0">Free</tspan><tspan x="129" dy="15">1g</tspan></text>
-                  <text class="promo-wheel-label promo-wheel-label-fifty" x="71" y="150.2">50%</text>
-                  <text class="promo-wheel-label promo-wheel-label-eighth" x="42" y="100"><tspan x="42" dy="0">Free</tspan><tspan x="42" dy="12">1/8</tspan></text>
-                  <text class="promo-wheel-label promo-wheel-label-hundred" x="71" y="49.8">100%</text>
-                </svg>
-              </div>
-              <span class="promo-pointer" aria-hidden="true"></span>
-            </div>
-            <button id="promoSpinButton" class="btn small full" type="button">Spin</button>
-            <p id="promoSpinMessage" class="promo-spin-message">Wins attach to your order number automatically.</p>
-          </div>
-        </aside>
         <div id="flowerGrid" class="product-grid strain-grid"></div>
       </section>
       <section id="checkout" class="section checkout-section modern-checkout">
@@ -124,7 +133,7 @@
     </script>
     <script src="nav.js?v=b97f14b099dd"></script>
     <script src="age-gate.js?v=20261201-dark-menu"></script>
-    <script src="promotion.js?v=20261201-dark-menu"></script>
+    <script src="promotion.js?v=4e4524f1d008"></script>
     <script src="flower-promo.js?v=20261201-dark-menu"></script>
     <script src="cart-preview.js?v=20261027-floating-4"></script>
     <script type="module">
@@ -489,8 +498,8 @@
         headerCart.setAttribute("aria-label", count ? `View checkout cart, ${count} item${count === 1 ? "" : "s"}` : "View checkout cart");
       }
       function render() {
-        const search = flowerSearch.value.toLowerCase();
-        let rows = inventory.filter(item => item.name.toLowerCase().includes(search) && (!flowerType.value || item.strainType === flowerType.value) && availableWeights(item).length);
+        const { flowerType, flowerSort } = flowerFilters.elements;
+        const rows = inventory.filter(item => (!flowerType.value || item.strainType === flowerType.value) && availableWeights(item).length);
         const displayedPrice = item => {
           const weight = selectedWeightForItem(item);
           return weight ? priceForWeight(item, weight.key) : 0;
@@ -520,15 +529,15 @@
         document.getElementById("weight-trigger-" + id)?.focus({ preventScroll: true });
       });
       document.addEventListener("click", event => {
-        const open = flowerGrid.querySelector(".weight-picker[open]");
-        if (!open) return;
-        if (!open.contains(event.target)) open.open = false;
-        else if (event.target.matches("input:checked")) {
-          open.open = false;
-          open.querySelector("summary").focus({ preventScroll: true });
+        for (const open of document.querySelectorAll(".weight-picker[open]")) {
+          if (!open.contains(event.target)) open.open = false;
+          else if (event.target.matches("input:checked")) {
+            open.open = false;
+            open.querySelector("summary").focus({ preventScroll: true });
+          }
         }
       });
-      flowerGrid.addEventListener("keydown", event => {
+      document.addEventListener("keydown", event => {
         const open = event.target.closest(".weight-picker[open]");
         if (event.key === "Escape" && open) {
           open.open = false;
@@ -735,7 +744,11 @@
         paymentNote.textContent = "Payment Due At Pickup";
         checkoutHours.setSubmitting(false);
       });
-      [flowerSearch, flowerType, flowerSort].forEach(input => input.addEventListener("input", render));
+      flowerFilters.addEventListener("change", event => {
+        const option = event.target;
+        option.closest("details").querySelector("summary strong").textContent = option.labels[0].textContent.trim();
+        render();
+      });
       window.addEventListener("dcs:promotion-loaded", event => {
         liveFlowerPromotion = event.detail || null;
         render();

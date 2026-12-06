@@ -26,14 +26,13 @@
 
   function focusPromotedFlower() {
     if (!promotion) return;
-    if (!document.getElementById("flowerSearch")) {
+    const grid = document.getElementById("flowerGrid");
+    if (!grid) {
       window.location.href = `flower.html?promotion=${encodeURIComponent(promotion._id)}#flowerGrid`;
       return;
     }
-    const search = document.getElementById("flowerSearch");
-    search.value = "";
-    search.dispatchEvent(new Event("input", { bubbles: true }));
-    document.getElementById("flowerGrid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.querySelector('#flowerFilters input[name="flowerType"][value=""]')?.click();
+    grid.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function showBanner() {
