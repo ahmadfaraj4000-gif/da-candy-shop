@@ -18,7 +18,7 @@
   links.removeAttribute("id");
   links.className = "menu-links";
   dialog.querySelector(".menu-scroll").append(links);
-  dialog.querySelector(".menu-scroll").insertAdjacentHTML('beforeend', '<p class="menu-credit"><span>POWERED BY</span> <a href="https://reimagebs.com" target="_blank" rel="noopener noreferrer">REIMAGE</a></p>');
+  dialog.insertAdjacentHTML('beforeend', '<p class="menu-credit"><span>POWERED BY</span> <a href="https://reimagebs.com" target="_blank" rel="noopener noreferrer">REIMAGE</a></p>');
   document.body.append(dialog);
   button.setAttribute("aria-controls", dialog.id);
   let scrollPosition;
