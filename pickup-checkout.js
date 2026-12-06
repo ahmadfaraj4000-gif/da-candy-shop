@@ -121,12 +121,26 @@ form.addEventListener('input', () => write(draftKey, Object.fromEntries(new Form
 renderSummary();
 const pricing = convex('query', 'promotions:getLivePromotionForMenu', { supportsBundles: true })
   .then(result => { promotion = result; renderSummary(); }).catch(() => {});
+function showPaymentTransition(visible) {
+  const main = form.closest('main');
+  main.classList.toggle('payment-step', visible);
+  main.classList.toggle('pickup-step', !visible);
+  main.querySelector('h1').textContent = visible ? 'Payment' : 'Pickup checkout';
+  main.setAttribute('aria-busy', String(visible));
+  document.querySelector('#pickupPaymentSkeleton').hidden = !visible;
+  form.hidden = visible;
+  if (visible) {
+    message.textContent = '';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+}
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (!cart.length || !form.reportValidity() || !hours.canSubmit()) return;
   const data = Object.fromEntries(new FormData(form));
   const online = data.paymentMethod === 'stripe';
-  hours.setSubmitting(true, online ? 'Opening payment…' : 'Placing order…');
+  hours.setSubmitting(true, online ? 'Continue to payment' : 'Placing order…');
+  if (online) showPaymentTransition(true);
   try {
     await pricing;
     if ((campaignDiscount && (reward || data.discountCode.trim())) || (reward && data.discountCode.trim())) {
@@ -155,6 +169,7 @@ form.addEventListener('submit', async event => {
     document.querySelector('.step-back').href = 'flower.html';
     status(`Order ${order.orderNumber} · ${data.pickupDate} at ${data.pickupTime} Eastern · ${money(order.total)} due at pickup.`);
   } catch (error) {
+    if (online) showPaymentTransition(false);
     status(error.message || 'Could not start checkout. Please try again.');
     hours.setSubmitting(false);
   }

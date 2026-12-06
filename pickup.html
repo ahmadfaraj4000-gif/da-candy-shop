@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pickup checkout | Da Candy Shop</title>
-  <link rel="stylesheet" href="styles.css?v=pickup-date-fit-1">
+  <link rel="stylesheet" href="styles.css?v=flower-payment-1">
 </head>
 <body class="checkout-page">
   <header class="checkout-brand"><a href="flower.html" aria-label="Da Candy Shop"><img width="78" height="32" src="assets/logos/da-candy-shop-logo.webp" alt="Da Candy Shop"></a>
@@ -45,8 +45,14 @@
             <button class="btn primary full" type="submit" disabled>Place Order</button>
           </div>
         </form>
+    <div id="pickupPaymentSkeleton" hidden class="card-checkout checkout-skeleton" aria-hidden="true">
+        <div class="card-checkout-head"><h2>Total due</h2><strong data-pending-total><i></i></strong></div>
+        <i class="ghost-label"></i><i class="ghost-field"></i>
+        <div class="ghost-methods"><i></i><i></i><i></i></div>
+        <i class="ghost-pay"></i>
+      </div>
     <div id="pickupStatus" class="step-message" role="status" tabindex="-1"></div>
   </main>
-  <script type="module" src="pickup-checkout.js?v=checkout-total-2"></script>
+  <script type="module" src="pickup-checkout.js?v=flower-payment-1"></script>
 </body>
 </html>
