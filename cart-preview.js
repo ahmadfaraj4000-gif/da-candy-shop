@@ -11,8 +11,8 @@
   dialog.setAttribute("aria-labelledby", "cartPreviewTitle");
   dialog.innerHTML = `
     <div class="cart-preview-heading">
-      <h2 id="cartPreviewTitle">Your cart</h2>
-      <button class="order-popup-close" type="button" aria-label="Close cart" autofocus>&times;</button>
+      <h2 id="cartPreviewTitle" tabindex="-1" autofocus>Your cart</h2>
+      <button class="cart-preview-close" type="button" aria-label="Close cart"></button>
     </div>
     <div class="cart-preview-items" aria-label="Cart items"></div>
     <div class="total-row"><span>Total</span><strong class="cart-preview-total"></strong></div>

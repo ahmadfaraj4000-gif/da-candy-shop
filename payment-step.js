@@ -1,5 +1,5 @@
 import { attemptKey, backend, cartKey, closeAttempt, convex, draftKey, money, post, read, write } from './checkout-client.js';
-import { mountPayment } from './storefront-payment.js';
+import { mountPayment } from './storefront-payment.js?v=total-focus-1';
 
 const params = new URLSearchParams(location.search);
 const flow = params.get('flow') === 'counter' ? 'counter' : 'pickup';

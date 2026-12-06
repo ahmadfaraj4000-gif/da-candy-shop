@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pickup checkout | Da Candy Shop</title>
-  <link rel="stylesheet" href="styles.css?v=checkout-compact-3">
+  <link rel="stylesheet" href="styles.css?v=checkout-fields-4">
 </head>
 <body class="checkout-page">
   <header class="checkout-brand"><a href="flower.html" aria-label="Da Candy Shop"><img width="78" height="32" src="assets/logos/da-candy-shop-logo.webp" alt="Da Candy Shop"></a>
@@ -15,8 +15,7 @@
         <form id="flowerCheckout" class="checkout-grid glass">
           <div class="checkout-panel customer-panel">
             <h3>Customer Information</h3>
-            <label>First Name <input name="firstName" autocomplete="given-name" required /></label>
-            <label>Last Name <input name="lastName" autocomplete="family-name" required /></label>
+            <label>Full name <input name="customerName" autocomplete="name" pattern=".*\S.*" required /></label>
             <label>Phone Number <input name="phone" type="tel" autocomplete="tel" required /></label>
           </div>
           <div class="checkout-panel pickup-panel">
@@ -41,6 +40,6 @@
         </form>
     <div id="pickupStatus" class="step-message" role="status" tabindex="-1"></div>
   </main>
-  <script type="module" src="pickup-checkout.js"></script>
+  <script type="module" src="pickup-checkout.js?v=full-name-1"></script>
 </body>
 </html>

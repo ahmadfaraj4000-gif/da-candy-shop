@@ -10,7 +10,6 @@ export async function mountPayment(session, verify, setBusy) {
   const color = (name, fallback) => css.getPropertyValue(name).trim() || fallback;
   const total = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(session.amountInCents / 100);
   panel.querySelector('[data-amount]').textContent = total;
-  panel.querySelector('h2').focus({ preventScroll: true });
   const checkout = Stripe(session.publishableKey).initCheckoutElementsSdk({
     clientSecret: session.clientSecret,
     elementsOptions: {
@@ -28,7 +27,16 @@ export async function mountPayment(session, verify, setBusy) {
           borderRadius: '8px',
           fontSizeBase: '16px'
         },
-        rules: { '.Input': { padding: '12px' } }
+        rules: {
+          '.AccordionItem': { borderColor: color('--checkout-field-border', '#748073') },
+          '.Input': {
+            padding: '12px',
+            backgroundColor: color('--checkout-field', '#242b25'),
+            border: '1px solid ' + color('--checkout-field-border', '#748073')
+          },
+          '.Input:focus': { borderColor: color('--brand-green', '#a4ed27') },
+          '.Input--invalid': { borderColor: color('--danger', '#ff8e70') }
+        }
       }
     }
   });

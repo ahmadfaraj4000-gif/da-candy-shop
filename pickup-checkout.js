@@ -43,6 +43,7 @@ function renderSummary() {
   total = Math.max(0, subtotal - discount);
   document.querySelector('#flowerTotal').textContent = money(total);
 }
+draft.customerName ??= [draft.firstName, draft.lastName].filter(Boolean).join(' ');
 for (const [key, value] of Object.entries(draft)) {
   if (form.elements[key]) form.elements[key].value = value;
   if (key === 'pickupDate') hours.refresh();
@@ -69,7 +70,7 @@ form.addEventListener('submit', async event => {
       throw new Error('Choose one promotion or discount per order.');
     }
     const orderInput = {
-      customerName: [data.firstName.trim(), data.lastName.trim()].join(' '), phone: data.phone.trim(),
+      customerName: data.customerName.trim(), phone: data.phone.trim(),
       pickupDate: data.pickupDate, pickupTime: data.pickupTime, paymentMethod: data.paymentMethod, total,
       items: cart.map(({ productId, inventoryId, name, price, grams, quantity }) => ({ productId, inventoryId, name, price, grams, quantity })),
       promoSpinId: reward?.spinId, discountCode: data.discountCode.trim() || undefined

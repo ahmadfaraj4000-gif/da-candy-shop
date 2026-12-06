@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Payment | Da Candy Shop</title>
-  <link rel="stylesheet" href="styles.css?v=checkout-compact-3">
+  <link rel="stylesheet" href="styles.css?v=checkout-fields-4">
 </head>
 <body class="checkout-page">
   <header class="checkout-brand"><a href="flower.html" aria-label="Da Candy Shop"><img width="78" height="32" src="assets/logos/da-candy-shop-logo.webp" alt="Da Candy Shop"></a>
@@ -15,7 +15,7 @@
     <div id="paymentStatus" class="step-message" role="status" tabindex="-1">Loading checkout…</div>
         <form id="cardCheckout" class="card-checkout" aria-labelledby="cardHeading" hidden>
           <div class="card-checkout-head">
-            <h2 id="cardHeading" tabindex="-1">Total due</h2>
+            <h2 id="cardHeading">Total due</h2>
             <strong data-amount></strong>
           </div>
           <label for="receiptEmail">Email for receipt</label>
@@ -29,6 +29,6 @@
     <a id="receiptDone" class="btn primary full" href="flower.html" hidden>Done</a>
   </main>
   <script src="https://js.stripe.com/endive/stripe.js" defer></script>
-  <script type="module" src="payment-step.js"></script>
+  <script type="module" src="payment-step.js?v=total-focus-1"></script>
 </body>
 </html>
