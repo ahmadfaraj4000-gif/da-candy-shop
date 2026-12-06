@@ -1,6 +1,6 @@
 import { attachCheckoutHours } from './checkout-hours.js?v=time-picker-1';
 import { calculatePromotionDiscount } from './promotion-pricing.js';
-import { cartKey, closeAttempt, continueToPayment, convex, draftKey, money, read, write } from './checkout-client.js';
+import { cartKey, closeAttempt, continueToPayment, convex, draftKey, money, read, write } from './checkout-client.js?v=checkout-total-2';
 
 const form = document.querySelector('#flowerCheckout');
 const message = document.querySelector('#pickupStatus');

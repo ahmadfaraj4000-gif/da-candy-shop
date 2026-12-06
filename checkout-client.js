@@ -35,5 +35,5 @@ export async function continueToPayment(flow, details) {
     const token = Array.from(crypto.getRandomValues(new Uint8Array(32)), byte => byte.toString(16).padStart(2, '0')).join('');
     write(key, { token, details });
   }
-  location.assign('payment.html?flow=' + flow);
+  location.assign('payment.html?flow=' + flow + '&v=checkout-total-2');
 }

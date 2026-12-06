@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Payment | Da Candy Shop</title>
-  <link rel="stylesheet" href="styles.css?v=checkout-skeleton-1">
+  <link rel="stylesheet" href="styles.css?v=checkout-total-2">
 </head>
 <body class="checkout-page">
   <header class="checkout-brand"><a href="flower.html" aria-label="Da Candy Shop"><img width="78" height="32" src="assets/logos/da-candy-shop-logo.webp" alt="Da Candy Shop"></a>
@@ -12,10 +12,10 @@
   </header>
   <main class="payment-step">
     <h1 id="stepTitle">Payment</h1>
-    <div id="paymentStatus" class="step-message" role="status" tabindex="-1"><span class="checkout-sr-only">Loading checkout</span></div>
-    <div class="payment-stack" aria-busy="true">
+    <div id="paymentStatus" class="step-message" role="status" tabindex="-1"></div>
+    <div class="payment-stack" role="region" aria-label="Payment details" aria-busy="true">
       <div id="checkoutSkeleton" class="card-checkout checkout-skeleton" aria-hidden="true">
-        <div class="card-checkout-head"><i></i><i></i></div>
+        <div class="card-checkout-head"><h2>Total due</h2><strong data-pending-total><i></i></strong></div>
         <i class="ghost-label"></i><i class="ghost-field"></i>
         <div class="ghost-methods"><i></i><i></i><i></i></div>
         <i class="ghost-pay"></i>
@@ -37,6 +37,6 @@
     <a id="receiptDone" class="btn primary full" href="flower.html" hidden>Done</a>
   </main>
   <script src="https://js.stripe.com/endive/stripe.js" defer></script>
-  <script type="module" src="payment-step.js?v=checkout-skeleton-1"></script>
+  <script type="module" src="payment-step.js?v=checkout-total-2"></script>
 </body>
 </html>

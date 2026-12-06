@@ -101,6 +101,9 @@ async function start() {
   }
   const endpoint = pickup ? '/create-checkout-session' : '/create-in-store-payment-session';
   const session = await post(backend + endpoint, { ...(pickup ? { orderId: attempt.orderId } : details), checkoutToken, presentation: 'elements' });
+  if (!session.complete) {
+    document.querySelector('[data-pending-total]').textContent = money(session.amountInCents / 100);
+  }
   attempt.sessionId = session.sessionId;
   write(key, attempt);
   await mountPayment(session, id => verify(id).catch(showError), setBusy);

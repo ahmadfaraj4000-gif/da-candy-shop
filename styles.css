@@ -898,11 +898,8 @@ body:has(.payment-step) .checkout-brand { max-width: 36rem; }
 .payment-stack { display: grid; grid-template-columns: minmax(0, 1fr); }
 .payment-stack > * { grid-area: 1 / 1; align-self: start; }
 .payment-stack[aria-busy=true] #cardCheckout { opacity: 0; pointer-events: none; }
-.checkout-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.step-message:has(.checkout-sr-only) { margin: 0; padding: 0; }
 .checkout-skeleton i { display: block; background: #2a302b; border-radius: 6px; }
-.checkout-skeleton .card-checkout-head i { width: 6rem; height: 1.25rem; }
-.checkout-skeleton .card-checkout-head i + i { width: 3.5rem; }
+.checkout-skeleton .card-checkout-head i { width: 4rem; height: 1.25rem; }
 .ghost-label { width: 7rem; height: .875rem; margin-bottom: -.65rem; }
 .ghost-field { height: 47px; }
 .ghost-methods { display: grid; gap: .5rem; }
