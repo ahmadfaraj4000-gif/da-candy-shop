@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Flower | Da Candy Shop</title>
-    <link rel="stylesheet" href="styles.css?v=f3c29c816268" />
+    <link rel="stylesheet" href="styles.css?v=a5176ef9f2c3" />
   </head>
   <body>
     <header class="site-header">
@@ -98,7 +98,7 @@
         priceLabel.textContent = `$${maxPrice} max`;
         let list = strains.filter(s => s.name.toLowerCase().includes(q) && (!potencyFilter.value || s.potency === potencyFilter.value) && (!typeFilter.value || s.type === typeFilter.value) && s.price <= maxPrice);
         list.sort((a,b) => sortBy.value === "potency" ? b.popularity - a.popularity : sortBy.value === "low" ? a.price - b.price : sortBy.value === "high" ? b.price - a.price : b.popularity - a.popularity);
-        strainGrid.innerHTML = list.map(s => `<article class="product-card strain-card"><div class="product-art ${s.type.toLowerCase()}"><img src="${s.image}" alt="${s.name} strain" /></div><div class="card-top"><span class="badge">${s.type}</span><span>${s.potency}</span></div><h3>${s.name}</h3><p>${s.description}</p><div class="specs"><span>${s.potency} Potency</span><span>${money(eighthPrice)}</span></div><label>Qty <input class="qty" id="qty-${s.id}" type="number" min="1" max="20" value="1" /></label><button class="btn small" data-id="${s.id}">Add to Cart</button></article>`).join("");
+        strainGrid.innerHTML = list.map(s => `<article class="product-card strain-card"><div class="product-art ${s.type.toLowerCase()}"><img src="${s.image}" alt="${s.name} strain" /></div><div class="card-top"><span class="badge">${s.type}</span><span>${s.potency}</span></div><h3>${s.name}</h3><p>${s.description}</p><div class="specs"><span>${s.potency} Potency</span><span>${money(eighthPrice)}</span></div><label>Qty <input class="qty" id="qty-${s.id}" type="number" min="1" max="20" value="1" /></label><button class="btn small add-to-cart" data-id="${s.id}">Add to Cart</button></article>`).join("");
       }
       function renderCart() {
         cartItems.innerHTML = cart.length ? cart.map((item, i) => `<div class="cart-line"><span>${item.name} x ${item.quantity}</span><strong>${money(item.price * item.quantity)}</strong><button type="button" data-remove="${i}">Remove</button></div>`).join("") : "<p>Your candy bag is empty.</p>";
@@ -113,9 +113,13 @@
         cart.push({ productId: id, name: product.name, price: eighthPrice, quantity });
         saveCart();
         renderCart();
-        e.target.textContent = "Added";
-        window.setTimeout(() => {
-          e.target.textContent = "Add to Cart";
+        const button = e.target;
+        button.classList.add("is-added");
+        button.textContent = "Added";
+        window.clearTimeout(button.addedTimer);
+        button.addedTimer = window.setTimeout(() => {
+          button.classList.remove("is-added");
+          button.textContent = "Add to Cart";
         }, 900);
       });
       cartItems.addEventListener("click", e => { if (e.target.dataset.remove) { cart.splice(Number(e.target.dataset.remove), 1); saveCart(); renderCart(); } });

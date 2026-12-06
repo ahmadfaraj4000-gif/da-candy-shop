@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Flower | Da Candy Shop</title>
-    <link rel="stylesheet" href="styles.css?v=f3c29c816268" />
+    <link rel="stylesheet" href="styles.css?v=a5176ef9f2c3" />
   </head>
   <body>
     <header class="site-header flower-header">
@@ -508,7 +508,7 @@
               }).join("");
               const promoted = liveFlowerPromotion && isPromotionItemEligible(liveFlowerPromotion, { inventoryId: item._id, price: pickupPrice, quantity: 1 });
               const promoBadge = promoted ? `<span class="product-promo-badge">${promotionLabel(liveFlowerPromotion)}</span>` : "";
-              return `<article class="product-card strain-card ${promoted ? "promoted-flower-card" : ""}">${promoBadge}<div class="product-art ${(item.strainType || "hybrid").toLowerCase()}"><img src="${item.image}" alt="${item.name} strain" /></div><div class="card-top"><span class="badge">${item.strainType}</span><span class="stock-pill">${stockText}</span></div><h3>${item.name}</h3><p>${item.description}</p><div class="strain-price-row"><strong>${money(pickupPrice)}</strong><span>${item.potency}</span></div><div class="card-weight-control"><span>Weight</span><details class="weight-picker" name="flower-weight-pickers"><summary id="weight-trigger-${item.id}" aria-label="Weight: ${weight.label}, ${money(pickupPrice)}">${weight.label} &mdash; ${money(pickupPrice)}</summary><fieldset><legend class="sr-weight-label">Choose weight</legend>${weightOptionsMarkup}</fieldset></details></div><div class="specs"><span>${weight.shortLabel}</span><span>${item.potency} Potency</span></div><div class="card-order-row"><label>Qty <input id="qty-${item.id}" type="number" min="1" value="1" ${isAvailable ? "" : "disabled"} /></label><button class="btn small" data-id="${item.id}" ${isAvailable ? "" : "disabled"}>${isAvailable ? "Add to Cart" : "Unavailable"}</button></div></article>`;
+              return `<article class="product-card strain-card ${promoted ? "promoted-flower-card" : ""}">${promoBadge}<div class="product-art ${(item.strainType || "hybrid").toLowerCase()}"><img src="${item.image}" alt="${item.name} strain" /></div><div class="card-top"><span class="badge">${item.strainType}</span><span class="stock-pill">${stockText}</span></div><h3>${item.name}</h3><p>${item.description}</p><div class="strain-price-row"><strong>${money(pickupPrice)}</strong><span>${item.potency}</span></div><div class="card-weight-control"><span>Weight</span><details class="weight-picker" name="flower-weight-pickers"><summary id="weight-trigger-${item.id}" aria-label="Weight: ${weight.label}, ${money(pickupPrice)}">${weight.label} &mdash; ${money(pickupPrice)}</summary><fieldset><legend class="sr-weight-label">Choose weight</legend>${weightOptionsMarkup}</fieldset></details></div><div class="specs"><span>${weight.shortLabel}</span><span>${item.potency} Potency</span></div><div class="card-order-row"><label>Qty <input id="qty-${item.id}" type="number" min="1" value="1" ${isAvailable ? "" : "disabled"} /></label><button class="btn small add-to-cart" data-id="${item.id}" ${isAvailable ? "" : "disabled"}>${isAvailable ? "Add to Cart" : "Unavailable"}</button></div></article>`;
             }).join("")
           : "<div class=\"state-card glass\">No strains are currently available.</div>";
       }
@@ -551,9 +551,13 @@
         const pickupPrice = priceForWeight(item, weight.key);
         cart.push({ productId: id, inventoryId: item._id, name: item.name, price: pickupPrice, onlinePrice: pickupPrice, grams: weight.grams, weightLabel: weight.shortLabel, quantity });
         renderCart();
-        event.target.textContent = "Added";
-        window.setTimeout(() => {
-          event.target.textContent = "Add to Cart";
+        const button = event.target;
+        button.classList.add("is-added");
+        button.textContent = "Added";
+        window.clearTimeout(button.addedTimer);
+        button.addedTimer = window.setTimeout(() => {
+          button.classList.remove("is-added");
+          button.textContent = "Add to Cart";
         }, 900);
       });
       flowerCart.addEventListener("click", event => {

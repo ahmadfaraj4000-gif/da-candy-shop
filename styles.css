@@ -71,6 +71,8 @@ p { color: var(--muted); letter-spacing: 0; line-height: 1.72; }
 .btn.secondary, .btn.ghost { background: rgba(255,255,255,.025); }
 .btn.ghost:hover { color: var(--accent); border-color: var(--accent); }
 .btn.small { min-height: 44px; padding: .7rem .9rem; }
+.btn.add-to-cart:enabled { color: #10160b; background: var(--accent); border-color: var(--accent); transition-property: transform; }
+.btn.add-to-cart.is-added { color: var(--accent); background: #000; }
 .btn.full { width: 100%; }
 .btn:disabled { opacity: .42; cursor: not-allowed; transform: none; }
 .text-link { display: inline-flex; align-items: center; gap: .55rem; width: fit-content; padding-bottom: .35rem; border-bottom: 1px solid var(--line-strong); color: var(--text); font-size: .82rem; font-weight: 800; transition: color .2s ease, border-color .2s ease; }
