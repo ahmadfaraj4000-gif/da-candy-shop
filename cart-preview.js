@@ -67,14 +67,7 @@
     closeButton.focus({ preventScroll: true });
   });
   checkout.addEventListener("click", () => {
-    // Native dialog close restores focus before moving to the checkout heading.
-    dialog.addEventListener("close", () => {
-      const section = document.getElementById("checkout");
-      const heading = section.querySelector("h2");
-      heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
-      section.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-    }, { once: true });
     dialog.close();
+    location.assign("pickup.html");
   });
 })();

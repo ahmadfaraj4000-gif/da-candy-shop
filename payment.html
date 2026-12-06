@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment | Da Candy Shop</title>
+  <link rel="stylesheet" href="styles.css?v=checkout-compact-3">
+</head>
+<body class="checkout-page">
+  <header class="checkout-brand"><a href="flower.html" aria-label="Da Candy Shop"><img width="78" height="32" src="assets/logos/da-candy-shop-logo.webp" alt="Da Candy Shop"></a>
+    <a id="stepBack" class="step-back" href="flower.html">Back</a>
+  </header>
+  <main class="payment-step">
+    <h1 id="stepTitle">Payment</h1>
+    <div id="paymentStatus" class="step-message" role="status" tabindex="-1">Loading checkout…</div>
+        <form id="cardCheckout" class="card-checkout" aria-labelledby="cardHeading" hidden>
+          <div class="card-checkout-head">
+            <h2 id="cardHeading" tabindex="-1">Total due</h2>
+            <strong data-amount></strong>
+          </div>
+          <label for="receiptEmail">Email for receipt</label>
+          <input id="receiptEmail" type="email" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false">
+          <div data-fields></div>
+          <p class="card-status" role="status" aria-live="polite"></p>
+          <button type="submit" class="btn primary full" data-pay disabled>Pay</button>
+
+        </form>
+    <button id="retryCheckout" type="button" class="btn ghost full" hidden>Try again</button>
+    <a id="receiptDone" class="btn primary full" href="flower.html" hidden>Done</a>
+  </main>
+  <script src="https://js.stripe.com/endive/stripe.js" defer></script>
+  <script type="module" src="payment-step.js"></script>
+</body>
+</html>

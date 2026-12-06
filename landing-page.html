@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Payment Options | Da Candy Shop</title>
-    <link rel="stylesheet" href="styles.css?v=f8cb4d7936cc" />
+    <link rel="stylesheet" href="styles.css?v=checkout-pages-2" />
   <link rel="stylesheet" media="(min-width: 921px)" href="./desktop-header-action.css?v=8f9e82ff3a6f">
 <script type="module" src="./desktop-header-action.js?v=e4f6472ca3d6"></script>
 </head>
@@ -41,16 +41,16 @@
             <img src="assets/logos/stripe.webp" alt="Stripe" />
           </div>
           <label>Amount
-            <input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" value="10.00" required />
+            <input name="amount" type="number" min="0.50" max="999999.99" step="0.01" inputmode="decimal" value="10.00" required />
           </label>
-          <label>Name
+          <label>Name (optional)
             <input name="customerName" autocomplete="name" placeholder="Name or initials" />
           </label>
-          <label>Note
+          <label>Note (optional)
             <input name="note" placeholder="Optional note" />
           </label>
           <button class="link-payment-button primary qr-stripe-submit" type="submit">
-            <span>Continue to Stripe</span>
+            <span>Continue to payment</span>
           </button>
           <p id="qrPaymentMessage" class="qr-payment-message" role="status"></p>
         </form>
@@ -65,82 +65,34 @@
     </main>
     <script src="nav.js?v=41450d51656c"></script>
     <script src="age-gate.js?v=20261201-dark-menu"></script>
-    <script>
-      window.DCS_IN_STORE_PAYMENT_API_URL = "https://opulent-panda-156.convex.site/create-in-store-payment-session";
-      window.DCS_IN_STORE_PAYMENT_CONFIRM_API_URL = "https://opulent-panda-156.convex.site/confirm-in-store-payment-session";
-
-      const paymentForm = document.getElementById("qrStripePayment");
-      const paymentMessage = document.getElementById("qrPaymentMessage");
-      const paymentParams = new URLSearchParams(window.location.search);
-
-      async function confirmReturnedPayment() {
-        const sessionId = paymentParams.get("session_id");
-        if (paymentParams.get("payment") !== "success" || !sessionId) return;
-
-        paymentMessage.textContent = "Payment received. Confirming with Stripe...";
-
-        try {
-          const response = await fetch(window.DCS_IN_STORE_PAYMENT_CONFIRM_API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ sessionId })
-          });
-          const payload = await response.json().catch(() => ({}));
-
-          if (!response.ok || !payload.ok) {
-            throw new Error(payload.error || payload.message || "Payment could not be confirmed yet.");
-          }
-
-          paymentMessage.textContent = "Payment confirmed. Please show this screen to the counter.";
-        } catch (error) {
-          console.warn(error);
-          paymentMessage.textContent = "Payment received. The counter can verify it in Stripe if the admin screen has not updated yet.";
-        }
+    <script type="module">
+      import { continueToPayment, read, write } from "./checkout-client.js";
+      const form = document.querySelector("#qrStripePayment");
+      const message = document.querySelector("#qrPaymentMessage");
+      const params = new URLSearchParams(location.search);
+      if (params.has("session_id")) {
+        params.set("flow", "counter");
+        location.replace("payment.html?" + params);
       }
-
-      if (paymentParams.get("payment") === "cancelled") {
-        paymentMessage.textContent = "Payment was cancelled. You can enter the amount again when ready.";
-      }
-
-      confirmReturnedPayment();
-
-      paymentForm.addEventListener("submit", async event => {
+      if (params.get("payment") === "cancelled") message.textContent = "Payment was cancelled.";
+      const draft = read("dcs-counter-details");
+      if (draft) for (const [key, value] of Object.entries(draft)) form.elements[key].value = value;
+      form.onsubmit = async event => {
         event.preventDefault();
-
-        const submitButton = paymentForm.querySelector("button[type='submit']");
-        const data = Object.fromEntries(new FormData(paymentForm));
-        const amount = Number(data.amount);
-
-        if (!Number.isFinite(amount) || amount <= 0) {
-          paymentMessage.textContent = "Amount must be greater than $0.00.";
-          return;
-        }
-
-        submitButton.disabled = true;
-        paymentMessage.textContent = "Opening secure Stripe checkout...";
-
+        const button = form.querySelector("button[type=submit]");
+        if (button.disabled || !form.reportValidity()) return;
+        button.disabled = true;
+        const details = Object.fromEntries(new FormData(form));
+        details.amount = Number(details.amount);
+        write("dcs-counter-details", details);
         try {
-          const response = await fetch(window.DCS_IN_STORE_PAYMENT_API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              amount,
-              customerName: String(data.customerName || "").trim() || undefined,
-              note: String(data.note || "").trim() || undefined
-            })
-          });
-          const payload = await response.json().catch(() => ({}));
-
-          if (!response.ok) throw new Error(payload.error || "Stripe payment could not be started.");
-          if (!payload.url) throw new Error("Stripe did not return a checkout URL.");
-
-          window.location.href = payload.url;
+          await continueToPayment("counter", details);
         } catch (error) {
-          console.warn(error);
-          paymentMessage.textContent = error.message || "Stripe payment could not be started.";
-          submitButton.disabled = false;
+          message.textContent = error.message;
+          button.disabled = false;
         }
-      });
+      };
+      window.addEventListener("pageshow", () => { form.querySelector("button[type=submit]").disabled = false; });
     </script>
   </body>
 </html>

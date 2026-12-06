@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pickup checkout | Da Candy Shop</title>
+  <link rel="stylesheet" href="styles.css?v=checkout-compact-3">
+</head>
+<body class="checkout-page">
+  <header class="checkout-brand"><a href="flower.html" aria-label="Da Candy Shop"><img width="78" height="32" src="assets/logos/da-candy-shop-logo.webp" alt="Da Candy Shop"></a>
+    <a class="step-back" href="flower.html#cart">Back to cart</a>
+  </header>
+  <main class="pickup-step">
+    <h1>Pickup checkout</h1>
+        <form id="flowerCheckout" class="checkout-grid glass">
+          <div class="checkout-panel customer-panel">
+            <h3>Customer Information</h3>
+            <label>First Name <input name="firstName" autocomplete="given-name" required /></label>
+            <label>Last Name <input name="lastName" autocomplete="family-name" required /></label>
+            <label>Phone Number <input name="phone" type="tel" autocomplete="tel" required /></label>
+          </div>
+          <div class="checkout-panel pickup-panel">
+            <h3>Pickup Time</h3>
+            <label>Pickup Date (Eastern) <input name="pickupDate" type="date" required /></label>
+            <label>Pickup Time (Eastern) <select name="pickupTime" id="pickupTime" required></select></label>
+            <fieldset class="payment-choice">
+              <legend>Payment</legend>
+              <label><input type="radio" name="paymentMethod" value="pay_at_store" checked /> Pay at the store</label>
+              <label><input type="radio" name="paymentMethod" value="stripe" /> Pay online</label>
+            </fieldset>
+            <label>Discount Code <input name="discountCode" autocomplete="off" placeholder="Optional" /></label>
+            <p id="paymentNote" class="payment-due">Payment Due At Pickup</p>
+          </div>
+          <div class="order-summary checkout-panel">
+            <h3>Order Details</h3>
+            <div id="flowerCart"></div>
+            <div class="total-row"><span>Total</span><strong id="flowerTotal">$0.00</strong></div>
+            <p data-ordering-hours role="status" aria-live="polite" hidden></p>
+            <button class="btn primary full" type="submit" disabled>Place Order</button>
+          </div>
+        </form>
+    <div id="pickupStatus" class="step-message" role="status" tabindex="-1"></div>
+  </main>
+  <script type="module" src="pickup-checkout.js"></script>
+</body>
+</html>

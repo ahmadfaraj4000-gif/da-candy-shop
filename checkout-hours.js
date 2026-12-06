@@ -23,7 +23,7 @@ export function attachCheckoutHours(form) {
     timeInput.innerHTML = slots.map(slot => `<option value="${slot.value}">${slot.label}</option>`).join("");
     timeInput.value = slots.some(slot => slot.value === previousTime) ? previousTime : slots[0]?.value || "";
     button.disabled = submitting || !slots.length;
-    if (!submitting) button.textContent = open ? "Place Order" : "Schedule Order";
+    if (!submitting) button.textContent = form.elements.paymentMethod?.value === "stripe" ? "Continue to payment" : open ? "Place Order" : "Schedule Order";
     timer = window.setTimeout(refresh, 60000 - now % 60000);
   }
 
