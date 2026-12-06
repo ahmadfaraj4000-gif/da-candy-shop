@@ -321,6 +321,8 @@ blockquote span { color: var(--muted); font-size: .8rem; }
 .landing-nav-button-primary:hover { color: #0b0e08; background: var(--accent-hover); transform: translateY(-1px); }
 .landing-nav-button-secondary { border-color: var(--line); background: rgba(255,255,255,.025); }
 .landing-nav-button-secondary:hover { color: var(--accent); border-color: var(--line-strong); }
+.modern-pay-page .landing-nav-buttons { display: flex; justify-content: center; flex-wrap: wrap; margin: .25rem 0; }
+.modern-pay-page .landing-nav-button { min-height: 40px; padding: .4rem 1rem; font-size: .875rem; }
 .qr-stripe-form { display: grid; gap: .8rem; width: 100%; margin-top: .5rem; padding: clamp(1rem,3vw,1.4rem); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); text-align: left; box-shadow: var(--shadow); }
 .payment-form-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: .8rem; border-bottom: 1px solid var(--line); }
 .payment-form-head > div { display: grid; gap: .2rem; }

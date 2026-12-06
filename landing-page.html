@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Payment Options | Da Candy Shop</title>
-    <link rel="stylesheet" href="styles.css?v=checkout-fields-4" />
+    <link rel="stylesheet" href="styles.css?v=counter-nav-1" />
   <link rel="stylesheet" media="(min-width: 921px)" href="./desktop-header-action.css?v=8f9e82ff3a6f">
 <script type="module" src="./desktop-header-action.js?v=e4f6472ca3d6"></script>
 </head>
@@ -28,6 +28,10 @@
       <section class="link-landing-panel">
         <h1>Pay at the shop.</h1>
         <p>Enter the amount shown at the counter, then continue through secure Stripe checkout.</p>
+        <nav class="landing-nav-buttons" aria-label="Customer navigation">
+          <a class="landing-nav-button landing-nav-button-primary" href="flower.html">Flower Menu</a>
+          <a class="landing-nav-button landing-nav-button-secondary" href="index.html">Home</a>
+        </nav>
         <form id="qrStripePayment" class="qr-stripe-form" aria-label="Pay with Stripe">
           <div class="payment-form-head">
             <div><strong>Pay with Stripe</strong></div>
@@ -53,10 +57,6 @@
             <span>Cash App</span>
           </a>
         </div>
-        <nav class="landing-nav-buttons" aria-label="Customer navigation">
-          <a class="landing-nav-button landing-nav-button-primary" href="flower.html">Flower Menu</a>
-          <a class="landing-nav-button landing-nav-button-secondary" href="index.html">Home</a>
-        </nav>
         <p class="link-landing-foot">1120 Albany Ave, Hartford, CT 06112</p>
       </section>
     </main>
