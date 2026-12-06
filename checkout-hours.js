@@ -1,7 +1,7 @@
 import { getOrderingStatus, getPickupSlots, minimumPickupDateValue, validatePickupDateTime } from "./ordering-hours.js?v=daily-hours-20261019";
 
 // The server independently validates the selected pickup using its own clock.
-export function attachCheckoutHours(form) {
+export function attachCheckoutHours(form, onSlotsChanged) {
   const button = form.querySelector("button[type='submit']");
   const notice = form.querySelector("[data-ordering-hours]");
   const dateInput = form.elements.pickupDate;
@@ -22,6 +22,7 @@ export function attachCheckoutHours(form) {
     const previousTime = rolledOver ? "" : timeInput.value;
     timeInput.innerHTML = slots.map(slot => `<option value="${slot.value}">${slot.label}</option>`).join("");
     timeInput.value = slots.some(slot => slot.value === previousTime) ? previousTime : slots[0]?.value || "";
+    onSlotsChanged?.(slots, timeInput.value);
     button.disabled = submitting || !slots.length;
     if (!submitting) button.textContent = form.elements.paymentMethod?.value === "stripe" ? "Continue to payment" : open ? "Place Order" : "Schedule Order";
     timer = window.setTimeout(refresh, 60000 - now % 60000);

@@ -872,3 +872,13 @@ body:has(.payment-step) .checkout-brand { max-width: 36rem; }
   outline-offset: 2px;
   box-shadow: none;
 }
+
+.pickup-time-field { display: grid; gap: .45rem; }
+#timeLabel { color: var(--muted); font-size: .74rem; font-weight: 800; letter-spacing: .035em; }
+.time-picker { background: var(--checkout-field); border-color: var(--checkout-field-border); }
+.time-picker summary { min-height: 45px; }
+.time-picker fieldset { max-height: min(16rem, 36dvh); overflow-y: auto; overscroll-behavior: contain; z-index: 5; }
+.time-option { width: 100%; grid-template-columns: 16px 1fr; border: 0; background: transparent; text-align: left; font-family: inherit; }
+.time-option::before { content: ""; box-sizing: border-box; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--muted); }
+.time-option[aria-pressed=true] { color: var(--brand-green); background: var(--accent-soft); }
+.time-option[aria-pressed=true]::before { border: 5px solid var(--brand-green); }

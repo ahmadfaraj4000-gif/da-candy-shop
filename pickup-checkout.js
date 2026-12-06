@@ -1,10 +1,73 @@
-import { attachCheckoutHours } from './checkout-hours.js?v=checkout-pages-2';
+import { attachCheckoutHours } from './checkout-hours.js?v=time-picker-1';
 import { calculatePromotionDiscount } from './promotion-pricing.js';
 import { cartKey, closeAttempt, continueToPayment, convex, draftKey, money, read, write } from './checkout-client.js';
 
 const form = document.querySelector('#flowerCheckout');
 const message = document.querySelector('#pickupStatus');
-const hours = attachCheckoutHours(form);
+const picker = document.querySelector('#timePicker');
+const trigger = picker.querySelector('summary');
+const choices = picker.querySelector('fieldset');
+const timeValue = document.querySelector('#timeValue');
+const timeInput = form.elements.pickupTime;
+let slotList;
+
+function updateTimePicker(slots, selected) {
+  const list = slots.map(slot => slot.value).join(',');
+  if (slotList !== list) {
+    choices.replaceChildren(...slots.map(slot => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'weight-option time-option';
+      button.dataset.time = slot.value;
+      button.textContent = slot.label;
+      return button;
+    }));
+    slotList = list;
+  }
+  timeValue.textContent = slots.find(slot => slot.value === selected)?.label || 'No times available';
+  for (const option of choices.children) {
+    option.setAttribute('aria-pressed', String(option.dataset.time === selected));
+    option.tabIndex = option.dataset.time === selected ? 0 : -1;
+  }
+}
+const hours = attachCheckoutHours(form, updateTimePicker);
+picker.addEventListener('toggle', () => {
+  if (picker.open && !choices.contains(document.activeElement)) {
+    const current = choices.querySelector('[aria-pressed=true]');
+    if (current) {
+      choices.scrollTop = current.offsetTop - choices.clientHeight / 2;
+      current.focus({ preventScroll: true });
+    }
+  }
+});
+choices.addEventListener('click', event => {
+  const option = event.target.closest('button[data-time]');
+  if (!option) return;
+  timeInput.value = option.dataset.time;
+  timeInput.dispatchEvent(new Event('change', { bubbles: true }));
+  picker.open = false;
+  trigger.focus({ preventScroll: true });
+});
+picker.addEventListener('keydown', event => {
+  if (!picker.open) return;
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    picker.open = false;
+    trigger.focus();
+    return;
+  }
+  const option = event.target.closest('button[data-time]') || choices.querySelector('[aria-pressed=true]');
+  if (!option) return;
+  const next = { ArrowDown: option.nextElementSibling, ArrowUp: option.previousElementSibling,
+    Home: choices.firstElementChild, End: choices.lastElementChild }[event.key];
+  if (next) { event.preventDefault(); next.focus(); }
+});
+document.addEventListener('pointerdown', event => {
+  if (picker.open && !picker.contains(event.target)) picker.open = false;
+});
+picker.addEventListener('focusout', event => {
+  if (event.relatedTarget && !picker.contains(event.relatedTarget)) picker.open = false;
+});
 const cart = read(cartKey, []);
 const draft = read(draftKey, {});
 const reward = JSON.parse(localStorage.getItem('dcsActivePromo') || 'null');

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pickup checkout | Da Candy Shop</title>
-  <link rel="stylesheet" href="styles.css?v=checkout-fields-4">
+  <link rel="stylesheet" href="styles.css?v=time-picker-1">
 </head>
 <body class="checkout-page">
   <header class="checkout-brand"><a href="flower.html" aria-label="Da Candy Shop"><img width="78" height="32" src="assets/logos/da-candy-shop-logo.webp" alt="Da Candy Shop"></a>
@@ -21,7 +21,14 @@
           <div class="checkout-panel pickup-panel">
             <h3>Pickup Time</h3>
             <label>Pickup Date (Eastern) <input name="pickupDate" type="date" required /></label>
-            <label>Pickup Time (Eastern) <select name="pickupTime" id="pickupTime" required></select></label>
+            <div class="pickup-time-field">
+              <span id="timeLabel">Pickup Time (Eastern)</span>
+              <details class="weight-picker time-picker" id="timePicker">
+                <summary aria-labelledby="timeLabel timeValue"><span id="timeValue">Choose a time</span></summary>
+                <fieldset aria-labelledby="timeLabel"></fieldset>
+              </details>
+              <select name="pickupTime" id="pickupTime" hidden></select>
+            </div>
             <fieldset class="payment-choice">
               <legend>Payment</legend>
               <label><input type="radio" name="paymentMethod" value="pay_at_store" checked /> Pay at the store</label>
@@ -40,6 +47,6 @@
         </form>
     <div id="pickupStatus" class="step-message" role="status" tabindex="-1"></div>
   </main>
-  <script type="module" src="pickup-checkout.js?v=full-name-1"></script>
+  <script type="module" src="pickup-checkout.js?v=time-picker-1"></script>
 </body>
 </html>
