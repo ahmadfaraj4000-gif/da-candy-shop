@@ -32,7 +32,7 @@
           <a class="landing-nav-button landing-nav-button-primary" href="flower.html">Merchandise</a>
           <a class="landing-nav-button landing-nav-button-secondary" href="index.html">Home</a>
         </nav>
-        <form id="qrStripePayment" class="qr-stripe-form" aria-label="Pay with Stripe">
+        <form data-age-check id="qrStripePayment" class="qr-stripe-form" aria-label="Pay with Stripe">
           <div class="payment-form-head">
             <div><strong>Pay with Stripe</strong></div>
             <img src="assets/logos/stripe.webp" alt="Stripe" />
@@ -52,7 +52,7 @@
           <p id="qrPaymentMessage" class="qr-payment-message" role="status"></p>
         </form>
         <div class="link-button-stack">
-          <a class="link-payment-button primary" href="https://cash.app/$reardenmtl" target="_blank" rel="noopener noreferrer" aria-label="Pay with Cash App">
+          <a data-age-check class="link-payment-button primary" href="https://cash.app/$reardenmtl" target="_blank" rel="noopener noreferrer" aria-label="Pay with Cash App">
             <img src="assets/logos/cash-app-clean.webp" alt="" />
             <span>Cash App</span>
           </a>
@@ -61,7 +61,7 @@
       </section>
     </main>
     <script src="nav.js?v=41450d51656c"></script>
-    <script src="age-gate.js?v=20261201-dark-menu"></script>
+    <script src="age-gate.js?v=checkout-only-1"></script>
     <script type="module">
       import { continueToPayment, read, write } from "./checkout-client.js?v=checkout-total-2";
       const form = document.querySelector("#qrStripePayment");

@@ -38,7 +38,7 @@
         <div class="section-heading">
           <h2>Bag It Up</h2>
         </div>
-        <form id="checkoutForm" class="checkout-grid glass">
+        <form data-age-check id="checkoutForm" class="checkout-grid glass">
           <div>
             <h3>Customer Information</h3>
             <label>First Name <input name="firstName" required /></label>
@@ -70,8 +70,8 @@
       <p>&copy; 2026 Da Candy Shop. All rights reserved.</p>
     </footer>
     <script src="nav.js?v=41450d51656c"></script>
-    <script src="age-gate.js?v=20261201-dark-menu"></script>
 
+    <script src="age-gate.js?v=checkout-only-1"></script>
     <script type="module">
       import { attachCheckoutHours } from "./checkout-hours.js?v=daily-hours-20261019";
       const checkoutHours = attachCheckoutHours(document.getElementById("checkoutForm"));
