@@ -959,3 +959,4 @@ body:has(.payment-step) .checkout-brand { max-width: 36rem; }
   .story-profile + .story-profile figure { order: 0; }
   .shop-story h1 { font-size: clamp(2.5rem, 10.7vw, 4.6rem); }
 }
+.story-support + .story-visit { border-top: 1px solid var(--line); }

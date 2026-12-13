@@ -67,7 +67,9 @@
     closeButton.focus({ preventScroll: true });
   });
   checkout.addEventListener("click", () => {
-    dialog.close();
-    location.assign("pickup.html");
+    window.DCS_confirmCheckoutAge(() => {
+      dialog.close();
+      location.assign("pickup.html");
+    });
   });
 })();

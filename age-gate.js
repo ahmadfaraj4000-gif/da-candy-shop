@@ -4,6 +4,11 @@
   if (params.get("resetAge") === "1") {
     localStorage.removeItem(key);
   }
+  // Confirm each new cart checkout, then reuse the answer on pickup and payment.
+  if (document.currentScript.hasAttribute("data-cart-checkout")) {
+    window.DCS_confirmCheckoutAge = showAgeGate;
+    return;
+  }
   if (localStorage.getItem(key) === "yes") return;
 
   // Mixed catalog and counter pages start checkout only on submit or payment link click.
