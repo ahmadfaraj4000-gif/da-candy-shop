@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Flower | Da Candy Shop</title>
-    <link rel="stylesheet" href="styles.css?v=cart-center-3" />
+    <title>Merchandise | Da Candy Shop</title>
+    <link rel="stylesheet" href="styles.css?v=size-guide-1" />
   <link rel="stylesheet" media="(min-width: 921px)" href="./desktop-header-action.css?v=8f9e82ff3a6f">
-<script type="module" src="./desktop-header-action.js?v=e4f6472ca3d6"></script>
+<script type="module" src="./desktop-header-action.js?v=merch-1"></script>
 </head>
   <body>
     <header class="site-header flower-header">
@@ -14,7 +14,7 @@
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="index.html">Home</a>
-        <a href="flower.html">Flower</a>
+        <a href="flower.html">Merchandise</a>
         <a href="about.html">About</a>
         <a href="landing-page.html">In-Store Payment</a>
         <a href="contact.html">Visit</a>
@@ -25,13 +25,18 @@
       </button>
     </header>
     <main>
-      <section class="section flower-menu-shell" aria-label="Flower catalog">
-        <form class="flower-filters" id="flowerFilters" aria-label="Flower filters">
+      <section class="section flower-menu-shell" aria-label="Clothing catalog">
+        <section class="size-guide" aria-labelledby="size-heading">
+          <h2 id="size-heading">Weight &amp; size guide</h2>
+          <p>We use weights as clothing size labels. Choose the one that matches your usual size.</p>
+          <dl id="size-chart"></dl>
+        </section>
+        <form class="flower-filters" id="flowerFilters" aria-label="Clothing filters">
           <details class="weight-picker filter-picker" name="flower-filters">
-            <summary><span><small>Type</small><strong>All types</strong></span></summary>
+            <summary><span><small>Collection</small><strong>All collections</strong></span></summary>
             <fieldset>
-              <legend class="sr-weight-label">Type</legend>
-              <label class="weight-option"><input type="radio" name="flowerType" value="" checked><span>All types</span></label>
+              <legend class="sr-weight-label">Collection</legend>
+              <label class="weight-option"><input type="radio" name="flowerType" value="" checked><span>All collections</span></label>
               <label class="weight-option"><input type="radio" name="flowerType" value="Indica"><span>Indica</span></label>
               <label class="weight-option"><input type="radio" name="flowerType" value="Sativa"><span>Sativa</span></label>
               <label class="weight-option"><input type="radio" name="flowerType" value="Hybrid"><span>Hybrid</span></label>
@@ -42,7 +47,6 @@
             <fieldset>
               <legend class="sr-weight-label">Sort By</legend>
               <label class="weight-option"><input type="radio" name="flowerSort" value="popular" checked><span>Most Popular</span></label>
-              <label class="weight-option"><input type="radio" name="flowerSort" value="potency"><span>Highest Potency</span></label>
               <label class="weight-option"><input type="radio" name="flowerSort" value="low"><span>Lowest Price</span></label>
               <label class="weight-option"><input type="radio" name="flowerSort" value="high"><span>Highest Price</span></label>
             </fieldset>
@@ -111,30 +115,30 @@
     <script type="module">
       import { cartKey, draftKey, read, write } from "./checkout-client.js";
       import { calculatePromotionDiscount, isPromotionItemEligible, promotionLabel } from "./promotion-pricing.js";
-      const weightOptions = [
-        { key: "eighth", label: "3.5 grams", shortLabel: "3.5g", grams: 3.5 },
-        { key: "quarter", label: "7 grams", shortLabel: "7g", grams: 7 },
-        { key: "half", label: "14 grams", shortLabel: "14g", grams: 14 },
-        { key: "ounce", label: "28 grams", shortLabel: "28g", grams: 28 }
-      ];
-      const strainImages = ["weed-1.avif","weed-2.avif","weed-3.avif","weed-4.avif","weed-5.avif","weed-6.avif","weed-7.avif","weed-8.avif","weed-9.avif"].map(name => `assets/images/${name}`);
+      import { clothingSizes as weightOptions, clothingDescription, sizeLabel } from "./clothing.js";
+      document.getElementById("size-chart").innerHTML = weightOptions.map(option =>
+        `<div><dt>${option.shortLabel}</dt><dd>${option.size}</dd></div>`
+      ).join("");
+      const fallbackImages = [
+        "Purple-Planet", "Biscoti", "Blueberry", "Couchlock-Candy", "LFG", "Russian-Runtz",
+        "Gelato-41", "Gruntz", "Papaya-Runtz", "Strawberry-Cough", "Pink-Candy"
+      ].map(name => `assets/images/${name}.webp`);
       const fallback = [
-        ["Purple Planet",20,"Hybrid","High","Fresh flower from the current shelf.",98],
-        ["Biscotti",20,"Indica","High","Fresh flower from the current shelf.",97],
-        ["Blueberry",20,"Indica","High","Fresh flower from the current shelf.",96],
-        ["Couchlock Candy",25,"Indica","High","Fresh flower from the current shelf.",100],
-        ["LFG",25,"Hybrid","High","Fresh flower from the current shelf.",99],
-        ["Russian Runtz",25,"Hybrid","High","Fresh flower from the current shelf.",98],
-        ["Gelato 41",25,"Hybrid","High","Fresh flower from the current shelf.",97],
-        ["Gruntz",25,"Hybrid","High","Fresh flower from the current shelf.",96],
-        ["Papaya Runtz",15,"Hybrid","High","Fresh flower from the current shelf.",95],
-        ["Strawberry Cough",15,"Sativa","High","Fresh flower from the current shelf.",94],
-        ["Pink Candy",10,"Hybrid","Medium","Fresh flower from the current shelf.",93]
-      ].map((s, i) => ({ id: String(i + 1), name: s[0], price: s[1], onlinePrice: s[1], grams: 3.5, weightPrices: { eighth: s[1] }, onlineWeightPrices: { eighth: s[1] }, strainType: s[2], potency: s[3], description: s[4], popularity: s[5], available: true, image: strainImages[i % strainImages.length] }));
+        ["Purple Planet",20,"Hybrid","High","Cannabis-inspired clothing from Da Candy Shop.",98],
+        ["Biscotti",20,"Indica","High","Cannabis-inspired clothing from Da Candy Shop.",97],
+        ["Blueberry",20,"Indica","High","Cannabis-inspired clothing from Da Candy Shop.",96],
+        ["Couchlock Candy",25,"Indica","High","Cannabis-inspired clothing from Da Candy Shop.",100],
+        ["LFG",25,"Hybrid","High","Cannabis-inspired clothing from Da Candy Shop.",99],
+        ["Russian Runtz",25,"Hybrid","High","Cannabis-inspired clothing from Da Candy Shop.",98],
+        ["Gelato 41",25,"Hybrid","High","Cannabis-inspired clothing from Da Candy Shop.",97],
+        ["Gruntz",25,"Hybrid","High","Cannabis-inspired clothing from Da Candy Shop.",96],
+        ["Papaya Runtz",15,"Hybrid","High","Cannabis-inspired clothing from Da Candy Shop.",95],
+        ["Strawberry Cough",15,"Sativa","High","Cannabis-inspired clothing from Da Candy Shop.",94],
+        ["Pink Candy",10,"Hybrid","Medium","Cannabis-inspired clothing from Da Candy Shop.",93]
+      ].map((s, i) => ({ id: String(i + 1), name: s[0], price: s[1], onlinePrice: s[1], grams: 3.5, weightPrices: { eighth: s[1] }, onlineWeightPrices: { eighth: s[1] }, strainType: s[2], potency: s[3], description: s[4], popularity: s[5], available: true, image: fallbackImages[i] }));
       const cart = read(cartKey, []);
       let inventory = fallback;
       const money = value => `$${Number(value).toFixed(2)}`;
-      const potencyRank = value => ({ Low: 1, Medium: 2, High: 3 })[value] || 0;
       const itemPrice = item => Number(item.price);
       const selectedWeights = new Map();
       function legacyWeightKey(grams) {
@@ -403,7 +407,7 @@
         try {
           const live = await convexCall("query", "inventory:listInventory", {});
           if (Array.isArray(live)) {
-            inventory = live.map((item, index) => ({
+            inventory = live.map(item => ({
               ...item,
               id: item._id,
               price: Number(item.price || 0),
@@ -412,7 +416,7 @@
               weightPrices: weightPricesForItem(item),
               onlineWeightPrices: weightPricesForItem(item, true),
               available: item.available ?? Number(item.quantity ?? 0) > 0,
-              image: item.image || strainImages[index % strainImages.length],
+              image: item.image || "assets/images/flower-placeholder.svg",
               popularity: item.popularity || 0
             }));
           }
@@ -433,7 +437,7 @@
           : activePromo
           ? `<div class="cart-line promo-cart-line"><span>${promoNote()}</span><strong>${discount ? `-${money(discount)}` : "Added"}</strong></div>`
           : "";
-        flowerCart.innerHTML = cart.length ? `${cart.map((item, index) => `<div class="cart-line"><span>${item.name} <small>${Number(item.grams ?? 3.5)}g x ${item.quantity}</small></span><strong>${money(itemPrice(item) * item.quantity)}</strong><button type="button" data-remove="${index}">Remove</button></div>`).join("")}${promoLine}` : "<p>Your candy bag is empty.</p>";
+        flowerCart.innerHTML = cart.length ? `${cart.map((item, index) => `<div class="cart-line"><span>${item.name} <small>${sizeLabel(item.grams)} x ${item.quantity}</small></span><strong>${money(itemPrice(item) * item.quantity)}</strong><button type="button" data-remove="${index}">Remove</button></div>`).join("")}${promoLine}` : "<p>Your candy bag is empty.</p>";
         flowerTotal.textContent = money(total);
         headerCartCount.textContent = count;
         headerCart.setAttribute("aria-label", count ? `View checkout cart, ${count} item${count === 1 ? "" : "s"}` : "View checkout cart");
@@ -445,7 +449,7 @@
           const weight = selectedWeightForItem(item);
           return weight ? priceForWeight(item, weight.key) : 0;
         };
-        rows.sort((a,b) => flowerSort.value === "potency" ? potencyRank(b.potency) - potencyRank(a.potency) : flowerSort.value === "low" ? displayedPrice(a) - displayedPrice(b) : flowerSort.value === "high" ? displayedPrice(b) - displayedPrice(a) : (b.popularity || 0) - (a.popularity || 0));
+        rows.sort((a,b) => flowerSort.value === "low" ? displayedPrice(a) - displayedPrice(b) : flowerSort.value === "high" ? displayedPrice(b) - displayedPrice(a) : (b.popularity || 0) - (a.popularity || 0));
         flowerGrid.innerHTML = rows.length
           ? rows.map(item => {
               const isAvailable = item.available ?? Number(item.quantity ?? 0) > 0;
@@ -458,9 +462,9 @@
               }).join("");
               const promoted = liveFlowerPromotion && isPromotionItemEligible(liveFlowerPromotion, { inventoryId: item._id, price: pickupPrice, quantity: 1 });
               const promoBadge = promoted ? `<span class="product-promo-badge">${promotionLabel(liveFlowerPromotion)}</span>` : "";
-              return `<article class="product-card strain-card ${promoted ? "promoted-flower-card" : ""}">${promoBadge}<div class="product-art ${(item.strainType || "hybrid").toLowerCase()}"><img src="${item.image}" alt="${item.name} strain" /></div><div class="card-top"><span class="badge">${item.strainType}</span><span class="stock-pill">${stockText}</span></div><h3>${item.name}</h3><p>${item.description}</p><div class="strain-price-row"><strong>${money(pickupPrice)}</strong><span>${item.potency}</span></div><div class="card-weight-control"><span>Weight</span><details class="weight-picker" name="flower-weight-pickers"><summary id="weight-trigger-${item.id}" aria-label="Weight: ${weight.label}, ${money(pickupPrice)}">${weight.label} &mdash; ${money(pickupPrice)}</summary><fieldset><legend class="sr-weight-label">Choose weight</legend>${weightOptionsMarkup}</fieldset></details></div><div class="specs"><span>${weight.shortLabel}</span><span>${item.potency} Potency</span></div><div class="card-order-row"><label>Qty <input id="qty-${item.id}" type="number" min="1" value="1" ${isAvailable ? "" : "disabled"} /></label><button class="btn small add-to-cart" data-id="${item.id}" ${isAvailable ? "" : "disabled"}>${isAvailable ? "Add to Cart" : "Unavailable"}</button></div></article>`;
+              return `<article class="product-card strain-card ${promoted ? "promoted-flower-card" : ""}">${promoBadge}<div class="product-art ${(item.strainType || "hybrid").toLowerCase()}"><img src="${item.image}" alt="${item.name} design" /></div><div class="card-top"><span class="badge">${item.strainType}</span><span class="stock-pill">${stockText}</span></div><h3>${item.name}</h3><p>${clothingDescription(item.description)}</p><div class="strain-price-row"><strong>${money(pickupPrice)}</strong></div><div class="card-weight-control"><span>Size</span><details class="weight-picker" name="flower-weight-pickers"><summary id="weight-trigger-${item.id}" aria-label="Size: ${weight.label}, ${money(pickupPrice)}">${weight.label} &mdash; ${money(pickupPrice)}</summary><fieldset><legend class="sr-weight-label">Choose size</legend>${weightOptionsMarkup}</fieldset></details></div><div class="card-order-row"><label>Qty <input id="qty-${item.id}" type="number" min="1" value="1" ${isAvailable ? "" : "disabled"} /></label><button class="btn small add-to-cart" data-id="${item.id}" ${isAvailable ? "" : "disabled"}>${isAvailable ? "Add to Cart" : "Unavailable"}</button></div></article>`;
             }).join("")
-          : "<div class=\"state-card glass\">No strains are currently available.</div>";
+          : "<div class=\"state-card glass\">No clothing items are currently available.</div>";
       }
       flowerGrid.addEventListener("change", event => {
         const id = event.target.dataset.weightFor;

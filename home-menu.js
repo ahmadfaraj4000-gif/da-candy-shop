@@ -1,3 +1,4 @@
+import { clothingDescription } from "./clothing.js";
 (function () {
   const slideshow = document.getElementById("homeSlideshow");
   const grid = document.getElementById("homeFeaturedGrid");
@@ -78,15 +79,15 @@
           const configuredPrices = Object.values(item.weightPrices || {}).map(Number).filter(price => price > 0);
           const startingPrice = configuredPrices.length ? Math.min(...configuredPrices) : item.price;
           return `<article class="product-card">
-            <span class="badge">${escapeHtml(item.strainType || "Flower")}</span>
-            <div class="product-art ${(item.strainType || "hybrid").toLowerCase()}"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)} strain" loading="lazy" decoding="async" /></div>
+            <span class="badge">${escapeHtml(item.strainType || "Clothing")}</span>
+            <div class="product-art ${(item.strainType || "hybrid").toLowerCase()}"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)} design" loading="lazy" decoding="async" /></div>
             <h3>${escapeHtml(item.name)}</h3>
-            <p>${escapeHtml(item.description || "Fresh flower from the current shelf.")}</p>
-            <div class="price-row"><strong>From ${money(startingPrice)}</strong><span>See all weights on menu</span></div>
-            <a class="btn small" href="flower.html">View Menu</a>
+            <p>${escapeHtml(clothingDescription(item.description))}</p>
+            <div class="price-row"><strong>From ${money(startingPrice)}</strong><span>Choose a size</span></div>
+            <a class="btn small" href="flower.html">View Merchandise</a>
           </article>`;
         }).join("")
-      : `<div class="state-card glass">No featured strains are available right now.</div>`;
+      : `<div class="state-card glass">No featured items are available right now.</div>`;
   }
 
   async function loadHomeMenu() {

@@ -5,7 +5,7 @@ function updateDesktopAction() {
   if (mounted) { mounted.remove(); mounted = null; }
   if (!desktop.matches) return;
   const actions = document.createElement("template");
-  actions.innerHTML = "<div class=\"desktop-customer-actions\"><a class=\"desktop-primary-action\" href=\"flower.html\">Shop Flower</a></div>";
+  actions.innerHTML = "<div class=\"desktop-customer-actions\"><a class=\"desktop-primary-action\" href=\"flower.html\">Shop Merchandise</a></div>";
   const group = actions.content.firstElementChild;
   const primary = group.querySelector(".desktop-primary-action");
   const host = document.querySelector("header.site-header");

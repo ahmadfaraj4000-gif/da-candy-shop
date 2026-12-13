@@ -1,3 +1,4 @@
+import { sizeLabel } from "./clothing.js";
 import { attachCheckoutHours } from './checkout-hours.js?v=time-picker-1';
 import { calculatePromotionDiscount } from './promotion-pricing.js';
 import { cartKey, closeAttempt, continueToPayment, convex, draftKey, money, read, write } from './checkout-client.js?v=checkout-total-2';
@@ -97,7 +98,7 @@ function line(label, value) {
 }
 function renderSummary() {
   const rows = document.querySelector('#flowerCart');
-  rows.replaceChildren(...cart.map(item => line(`${item.name} · ${item.grams}g × ${item.quantity}`, item.price * item.quantity)));
+  rows.replaceChildren(...cart.map(item => line(`${item.name} · ${sizeLabel(item.grams)} × ${item.quantity}`, item.price * item.quantity)));
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   campaignDiscount = calculatePromotionDiscount(promotion, cart);
   const rate = { ten_percent: .1, fifty_percent: .5, hundred_percent: 1 }[reward?.prize] || 0;

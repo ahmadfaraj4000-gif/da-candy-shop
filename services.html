@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Flower | Da Candy Shop</title>
+    <title>Merchandise | Da Candy Shop</title>
     <link rel="stylesheet" href="styles.css?v=f8cb4d7936cc" />
   <link rel="stylesheet" media="(min-width: 921px)" href="./desktop-header-action.css?v=8f9e82ff3a6f">
-<script type="module" src="./desktop-header-action.js?v=e4f6472ca3d6"></script>
+<script type="module" src="./desktop-header-action.js?v=merch-1"></script>
 </head>
   <body>
     <header class="site-header">
@@ -14,7 +14,7 @@
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="index.html">Home</a>
-        <a href="#flower">Flower</a>
+        <a href="flower.html">Merchandise</a>
         <a href="landing-page.html">In-Store Payment</a>
       </nav>
     </header>
@@ -22,14 +22,14 @@
     <main>
       <section id="flower" class="section shop-layout">
         <div class="section-heading wide">
-          <h1>Flower Menu</h1>
+          <h1>Merchandise</h1>
         </div>
         <aside class="filter-panel glass">
-          <label>Search <input id="searchInput" type="search" placeholder="Search strains" /></label>
-          <label>Potency <select id="potencyFilter"><option value="">All</option><option>High</option><option>Medium</option></select></label>
+          <label>Search <input id="searchInput" type="search" placeholder="Search clothing" /></label>
+          <label>Design intensity <select id="potencyFilter"><option value="">All</option><option>High</option><option>Medium</option></select></label>
           <label>Type <select id="typeFilter"><option value="">All</option><option>Indica</option><option>Sativa</option><option>Hybrid</option></select></label>
           <label>Price Range <input id="priceFilter" type="range" min="10" max="10" value="10" /><span id="priceLabel">$10 max</span></label>
-          <label>Sort By <select id="sortBy"><option value="popular">Most Popular</option><option value="potency">Highest Potency</option><option value="low">Lowest Price</option><option value="high">Highest Price</option></select></label>
+          <label>Sort By <select id="sortBy"><option value="popular">Most Popular</option><option value="potency">Highest Design Intensity</option><option value="low">Lowest Price</option><option value="high">Highest Price</option></select></label>
         </aside>
         <div id="strainGrid" class="product-grid strain-grid"></div>
       </section>
@@ -66,7 +66,7 @@
 
     <footer class="site-footer">
       <div class="brand"><img class="brand-logo" src="assets/logos/da-candy-shop-logo.webp?v=b29d91ab8250" alt="Da Candy Shop" /></div>
-      <div class="footer-links"><a href="index.html">Home</a><a href="#flower">Flower</a><a href="contact.html">Visit</a></div>
+      <div class="footer-links"><a href="index.html">Home</a><a href="flower.html">Merchandise</a><a href="contact.html">Visit</a></div>
       <p>&copy; 2026 Da Candy Shop. All rights reserved.</p>
     </footer>
     <script src="nav.js?v=41450d51656c"></script>
@@ -76,21 +76,20 @@
       import { attachCheckoutHours } from "./checkout-hours.js?v=daily-hours-20261019";
       const checkoutHours = attachCheckoutHours(document.getElementById("checkoutForm"));
       const eighthPrice = 10;
-      const strainImages = ["weed-1.avif","weed-2.avif","weed-3.avif","weed-4.avif","weed-5.avif","weed-6.avif","weed-7.avif","weed-8.avif","weed-9.avif"].map(name => `assets/images/${name}`);
       const strains = [
-        ["Blue Dream","Hybrid","High","Berry-forward hybrid with a balanced profile.",98],
-        ["Runtz","Hybrid","High","Sweet candy notes with colorful bag appeal.",100],
-        ["Gelato","Hybrid","High","Creamy dessert aroma and relaxing finish.",92],
-        ["Wedding Cake","Indica","High","Dense flower with a sweet finish.",95],
-        ["OG Kush","Indica","High","Classic earthy profile with lasting body notes.",88],
-        ["Sour Diesel","Sativa","High","Bright sativa with energizing character.",84],
-        ["White Widow","Hybrid","Medium","Balanced strain with herbal bite.",76],
-        ["Purple Haze","Sativa","Medium","Floral, grape-leaning sativa.",81],
-        ["Pineapple Express","Hybrid","Medium","Tropical aroma with easygoing daytime appeal.",86],
-        ["Northern Lights","Indica","High","Classic indica with pine and spice.",90],
-        ["Granddaddy Purple","Indica","High","Purple flower with grape notes.",91],
-        ["Gorilla Glue","Hybrid","High","Resin-heavy hybrid.",97]
-      ].map((s, i) => ({ id: i + 1, name: s[0], type: s[1], potency: s[2], description: s[3], price: eighthPrice, popularity: s[4], image: strainImages[i % strainImages.length] }));
+        ["Blue Dream","Hybrid","High","Cannabis-inspired clothing from Da Candy Shop.",98],
+        ["Runtz","Hybrid","High","Cannabis-inspired clothing from Da Candy Shop.",100],
+        ["Gelato","Hybrid","High","Cannabis-inspired clothing from Da Candy Shop.",92],
+        ["Wedding Cake","Indica","High","Cannabis-inspired clothing from Da Candy Shop.",95],
+        ["OG Kush","Indica","High","Cannabis-inspired clothing from Da Candy Shop.",88],
+        ["Sour Diesel","Sativa","High","Cannabis-inspired clothing from Da Candy Shop.",84],
+        ["White Widow","Hybrid","Medium","Cannabis-inspired clothing from Da Candy Shop.",76],
+        ["Purple Haze","Sativa","Medium","Cannabis-inspired clothing from Da Candy Shop.",81],
+        ["Pineapple Express","Hybrid","Medium","Cannabis-inspired clothing from Da Candy Shop.",86],
+        ["Northern Lights","Indica","High","Cannabis-inspired clothing from Da Candy Shop.",90],
+        ["Granddaddy Purple","Indica","High","Cannabis-inspired clothing from Da Candy Shop.",91],
+        ["Gorilla Glue","Hybrid","High","Cannabis-inspired clothing from Da Candy Shop.",97]
+      ].map((s, i) => ({ id: i + 1, name: s[0], type: s[1], potency: s[2], description: s[3], price: eighthPrice, popularity: s[4], image: "assets/images/flower-placeholder.svg" }));
       const cart = JSON.parse(localStorage.getItem("dcsCart") || "[]");
       const money = value => `$${Number(value).toFixed(2)}`;
       const saveCart = () => localStorage.setItem("dcsCart", JSON.stringify(cart));
@@ -100,7 +99,7 @@
         priceLabel.textContent = `$${maxPrice} max`;
         let list = strains.filter(s => s.name.toLowerCase().includes(q) && (!potencyFilter.value || s.potency === potencyFilter.value) && (!typeFilter.value || s.type === typeFilter.value) && s.price <= maxPrice);
         list.sort((a,b) => sortBy.value === "potency" ? b.popularity - a.popularity : sortBy.value === "low" ? a.price - b.price : sortBy.value === "high" ? b.price - a.price : b.popularity - a.popularity);
-        strainGrid.innerHTML = list.map(s => `<article class="product-card strain-card"><div class="product-art ${s.type.toLowerCase()}"><img src="${s.image}" alt="${s.name} strain" /></div><div class="card-top"><span class="badge">${s.type}</span><span>${s.potency}</span></div><h3>${s.name}</h3><p>${s.description}</p><div class="specs"><span>${s.potency} Potency</span><span>${money(eighthPrice)}</span></div><label>Qty <input class="qty" id="qty-${s.id}" type="number" min="1" max="20" value="1" /></label><button class="btn small add-to-cart" data-id="${s.id}">Add to Cart</button></article>`).join("");
+        strainGrid.innerHTML = list.map(s => `<article class="product-card strain-card"><div class="product-art ${s.type.toLowerCase()}"><img src="${s.image}" alt="${s.name} design" /></div><div class="card-top"><span class="badge">${s.type}</span><span>${s.potency}</span></div><h3>${s.name}</h3><p>${s.description}</p><div class="specs"><span>${s.potency} intensity</span><span>${money(eighthPrice)}</span></div><label>Qty <input class="qty" id="qty-${s.id}" type="number" min="1" max="20" value="1" /></label><button class="btn small add-to-cart" data-id="${s.id}">Add to Cart</button></article>`).join("");
       }
       function renderCart() {
         cartItems.innerHTML = cart.length ? cart.map((item, i) => `<div class="cart-line"><span>${item.name} x ${item.quantity}</span><strong>${money(item.price * item.quantity)}</strong><button type="button" data-remove="${i}">Remove</button></div>`).join("") : "<p>Your candy bag is empty.</p>";
@@ -140,7 +139,7 @@
       checkoutForm.addEventListener("submit", async e => {
         e.preventDefault();
         if (!checkoutHours.canSubmit()) return;
-        if (!cart.length) return alert("Add at least one strain before placing an order.");
+        if (!cart.length) return alert("Add at least one item before placing an order.");
         const data = Object.fromEntries(new FormData(checkoutForm));
         const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
         let orderNumber;
