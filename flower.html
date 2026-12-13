@@ -118,25 +118,9 @@
       document.getElementById("size-chart").innerHTML = weightOptions.map(option =>
         `<div><dt>${option.shortLabel}</dt><dd>${option.size}</dd></div>`
       ).join("");
-      const fallbackImages = [
-        "Purple-Planet", "Biscoti", "Blueberry", "Couchlock-Candy", "LFG", "Russian-Runtz",
-        "Gelato-41", "Gruntz", "Papaya-Runtz", "Strawberry-Cough", "Pink-Candy"
-      ].map(name => `assets/images/${name}.webp`);
-      const fallback = [
-        ["Purple Planet",20,"Hybrid","High","Cannabis-inspired clothing from Da Candy Shop.",98],
-        ["Biscotti",20,"Indica","High","Cannabis-inspired clothing from Da Candy Shop.",97],
-        ["Blueberry",20,"Indica","High","Cannabis-inspired clothing from Da Candy Shop.",96],
-        ["Couchlock Candy",25,"Indica","High","Cannabis-inspired clothing from Da Candy Shop.",100],
-        ["LFG",25,"Hybrid","High","Cannabis-inspired clothing from Da Candy Shop.",99],
-        ["Russian Runtz",25,"Hybrid","High","Cannabis-inspired clothing from Da Candy Shop.",98],
-        ["Gelato 41",25,"Hybrid","High","Cannabis-inspired clothing from Da Candy Shop.",97],
-        ["Gruntz",25,"Hybrid","High","Cannabis-inspired clothing from Da Candy Shop.",96],
-        ["Papaya Runtz",15,"Hybrid","High","Cannabis-inspired clothing from Da Candy Shop.",95],
-        ["Strawberry Cough",15,"Sativa","High","Cannabis-inspired clothing from Da Candy Shop.",94],
-        ["Pink Candy",10,"Hybrid","Medium","Cannabis-inspired clothing from Da Candy Shop.",93]
-      ].map((s, i) => ({ id: String(i + 1), name: s[0], price: s[1], onlinePrice: s[1], grams: 3.5, weightPrices: { eighth: s[1] }, onlineWeightPrices: { eighth: s[1] }, strainType: s[2], potency: s[3], description: s[4], popularity: s[5], available: true, image: fallbackImages[i] }));
       const cart = read(cartKey, []);
-      let inventory = fallback;
+      let inventory = [];
+      let inventoryError = false;
       const money = value => `$${Number(value).toFixed(2)}`;
       const itemPrice = item => Number(item.price);
       const selectedWeights = new Map();
@@ -406,6 +390,7 @@
         try {
           const live = await convexCall("query", "inventory:listInventory", {});
           if (Array.isArray(live)) {
+            inventoryError = false;
             inventory = live.map(item => ({
               ...item,
               id: item._id,
@@ -420,6 +405,7 @@
             }));
           }
         } catch (error) {
+          inventoryError = true;
           console.warn(error);
         }
         render();
@@ -463,7 +449,7 @@
               const promoBadge = promoted ? `<span class="product-promo-badge">${promotionLabel(liveFlowerPromotion)}</span>` : "";
               return `<article class="product-card strain-card ${promoted ? "promoted-flower-card" : ""}">${promoBadge}<div class="product-art ${(item.strainType || "hybrid").toLowerCase()}"><img src="${item.image}" alt="${item.name} design" /></div><div class="card-top"><span class="badge">${item.strainType}</span><span class="stock-pill">${stockText}</span></div><h3>${item.name}</h3><p>${clothingDescription(item.description)}</p><div class="strain-price-row"><strong>${money(pickupPrice)}</strong></div><div class="card-weight-control"><span>Size</span><details class="weight-picker" name="flower-weight-pickers"><summary id="weight-trigger-${item.id}" aria-label="Size: ${weight.label}, ${money(pickupPrice)}">${weight.label} &mdash; ${money(pickupPrice)}</summary><fieldset><legend class="sr-weight-label">Choose size</legend>${weightOptionsMarkup}</fieldset></details></div><div class="card-order-row"><label>Qty <input id="qty-${item.id}" type="number" min="1" value="1" ${isAvailable ? "" : "disabled"} /></label><button class="btn small add-to-cart" data-id="${item.id}" ${isAvailable ? "" : "disabled"}>${isAvailable ? "Add to Cart" : "Unavailable"}</button></div></article>`;
             }).join("")
-          : "<div class=\"state-card glass\">No clothing items are currently available.</div>";
+          : `<div class="state-card glass">${inventoryError && !inventory.length ? "We couldn&rsquo;t load the collection. Please refresh or try again shortly." : "No clothing items are currently available."}</div>`;
       }
       flowerGrid.addEventListener("change", event => {
         const id = event.target.dataset.weightFor;
