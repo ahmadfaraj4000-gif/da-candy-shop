@@ -44,12 +44,12 @@ async function load(join = false) {
     el("ready").textContent =
       Math.floor(m.credits / 4) +
       (Math.floor(m.credits / 4) === 1
-        ? " reward available"
-        : " rewards available");
+        ? " Free Gram available"
+        : " Free Grams available");
     el("steps").src = el("returnSteps").src =
       "./step" + (m.credits && !(m.credits % 4) ? 4 : m.credits % 4) + ".png";
     el("progress").textContent =
-      (m.credits % 4) + " of 4 toward your next reward";
+      (m.credits % 4) + " of 4 toward your next Free Gram";
     el("entry").hidden = true;
     el("card").hidden = !el("handoff").hidden;
     el("wallet").hidden = !m.wallet;
