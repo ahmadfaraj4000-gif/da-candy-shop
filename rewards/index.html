@@ -83,10 +83,87 @@
         color: white;
         margin-top: 6px;
       }
-      input[type="checkbox"] {
-        accent-color: #bef636;
-        transform: scale(1.4);
-        margin-right: 9px;
+      .age-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 52px;
+        padding: 12px 14px;
+        background: #10150e;
+        border: 1px solid #425039;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 16px;
+        line-height: 22px;
+      }
+      .age-row:has(:checked) {
+        background: #1d2d13;
+        border-color: #8bd531;
+      }
+      .age-row:focus-within {
+        outline: 2px solid #bcff65;
+        outline-offset: 3px;
+      }
+      .age-row input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        box-sizing: border-box;
+        flex: 0 0 22px;
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        margin: 0;
+        border: 2px solid #a1af97;
+        border-radius: 6px;
+        background: #090c08;
+        display: grid;
+        place-content: center;
+        cursor: pointer;
+      }
+      .age-row input[type="checkbox"]:checked {
+        background: #a4ed27;
+        border-color: #a4ed27;
+      }
+      .age-row input:checked::after {
+        content: "";
+        display: block;
+        width: 10px;
+        height: 5px;
+        border: solid #112004;
+        border-width: 0 0 3px 3px;
+        transform: translateY(-1px) rotate(-45deg);
+      }
+      .age-row span {
+        display: block;
+      }
+      .wallet-link {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 54px;
+        background: #000;
+        border: 1px solid #aaa;
+        color: white;
+        font-weight: 750;
+        border-radius: 12px;
+        text-decoration: none;
+        padding: 12px;
+        cursor: pointer;
+      }
+      .wallet-link:focus-visible {
+        outline: 3px solid #a4ed27;
+      }
+      #retry {
+        background: #a4ed27;
+        color: #101508;
+        border: 0;
+      }
+      #restore {
+        color: #f4f1e8;
+      }
+      #restore button {
+        width: 100%;
+        margin-top: 12px;
       }
       button {
         border: 0;
@@ -97,11 +174,6 @@
       }
       button:disabled {
         opacity: 0.55;
-      }
-      #wallet button {
-        background: black;
-        color: white;
-        border: 1px solid #aaa;
       }
       #qr svg {
         width: min(100%, 240px);
@@ -213,7 +285,7 @@
       }
     </style>
     <script defer src="./qrcode.js"></script>
-    <script defer src="./card.js"></script>
+    <script defer src="./card.js?v=wallet2"></script>
   </head>
   <body>
     <main>
@@ -229,8 +301,8 @@
           alt="Four purchases unlock a Free Gram"
         />
         <p>
-          Earn a Free Gram every 4 purchases. Show your card at pickup or in store.
-          No minimum.
+          Earn a Free Gram every 4 purchases. Show your card at pickup or in
+          store. No minimum.
         </p>
         <form id="join" method="post">
           <label
@@ -242,15 +314,21 @@
               placeholder="Name for your card"
               autocomplete="off"
           /></label>
-          <label
-            ><input type="checkbox" required name="age" value="21" />I’m 21 or
-            older</label
+          <label class="age-row" for="age"
+            ><input
+              id="age"
+              type="checkbox"
+              required
+              name="age"
+              value="21"
+            /><span>I’m 21 or older</span></label
           >
           <button id="create">Get my free card</button>
         </form>
         <small
           >No account needed. We store your nickname and rewards history. This
-          browser remembers your card. Use a personal device.</small
+          browser remembers your card. Already joined? Open this page in the
+          original browser or ask staff to look up your card.</small
         >
       </section>
       <section id="card" hidden>
@@ -265,18 +343,9 @@
           <strong id="ready"></strong>
           <p id="progress"></p>
         </div>
-        <form
-          id="wallet"
-          hidden
-          method="post"
-          action="https://opulent-panda-156.convex.site/rewards"
+        <a class="wallet-link" id="wallet" hidden referrerpolicy="no-referrer"
+          >Add to Apple Wallet</a
         >
-          <input type="hidden" name="action" value="wallet" /><input
-            type="hidden"
-            name="key"
-          />
-          <button>Add to Apple Wallet</button>
-        </form>
         <small
           >Show this code to staff. Save rewards for later or use one at a time.
           Keep a screenshot as a backup before clearing browser data.</small
@@ -290,10 +359,16 @@
         <p>
           Tap Add on the pass, then look for Da Candy Shop Rewards in Wallet.
         </p>
-        <img class="strip" id="returnSteps" alt="" /><button id="retry">
-          Show pass again</button
+        <img class="strip" id="returnSteps" alt="" /><small
+          >If no pass appears, open this page in Safari on your iPhone and try
+          again.</small
+        ><a class="wallet-link" id="retry" referrerpolicy="no-referrer"
+          >Show pass again</a
         ><button id="back">Back to my card</button>
       </section>
+      <div id="restore" hidden>
+        <button id="restoreButton">Try loading my card again</button>
+      </div>
       <output id="message" role="status"></output
       ><noscript>Enable JavaScript to open your rewards card.</noscript>
       <footer><a href="/">Back to Da Candy Shop</a></footer>
