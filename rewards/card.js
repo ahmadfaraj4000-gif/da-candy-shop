@@ -87,6 +87,9 @@ async function load(join = false, claim = false) {
     el("reminderRow").hidden = el("reminderInfo").hidden = !m.wallet;
     el("reminders").checked = !!m.reminders;
     el("code").textContent = m.code;
+    el("claimed").textContent =
+      (m.redeemed ?? 0) +
+      (m.redeemed === 1 ? " gram claimed" : " grams claimed");
     el("ready").textContent =
       Math.floor(m.credits / 4) +
       (Math.floor(m.credits / 4) === 1

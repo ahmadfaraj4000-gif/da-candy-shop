@@ -285,9 +285,24 @@
       #message:empty {
         display: none;
       }
+      .card-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 13px;
+      }
+      .card-meta strong {
+        font-size: 12px;
+        letter-spacing: 0.12em;
+      }
+      .card-meta span {
+        font-weight: 700;
+        color: #f4f1e8;
+      }
     </style>
     <script defer src="./qrcode.js"></script>
-    <script defer src="./card.js?v=wallet5"></script>
+    <script defer src="./card.js?v=wallet7"></script>
   </head>
   <body>
     <main>
@@ -345,7 +360,9 @@
         >
       </section>
       <section id="card" hidden>
-        <strong>MEMBER CARD</strong>
+        <div class="card-meta">
+          <strong>MEMBER CARD</strong><span id="claimed"></span>
+        </div>
         <h1 id="member"></h1>
         <img id="steps" class="strip" alt="" />
         <div>
@@ -372,9 +389,8 @@
           /><span>Wallet reminders</span></label
         >
         <small id="reminderInfo" hidden
-          >One reminder per unclaimed reward after 3 days and one for partial
-          progress after 7 days without a purchase. Turn both off here
-          anytime.</small
+          >After 72 hours, get one reminder about your next check or an
+          unclaimed Free Gram. Turn reminders off anytime.</small
         ><small id="reminderStatus" role="status"></small>
       </section>
       <section id="handoff" hidden>
