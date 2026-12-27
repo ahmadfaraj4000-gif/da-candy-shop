@@ -84,6 +84,8 @@ async function load(join = false, claim = false) {
       scalable: true,
     });
     el("member").textContent = m.nickname;
+    el("reminderRow").hidden = el("reminderInfo").hidden = !m.wallet;
+    el("reminders").checked = !!m.reminders;
     el("code").textContent = m.code;
     el("ready").textContent =
       Math.floor(m.credits / 4) +
@@ -93,7 +95,9 @@ async function load(join = false, claim = false) {
     el("steps").src = el("returnSteps").src =
       "./step" + (m.credits && !(m.credits % 4) ? 4 : m.credits % 4) + ".png";
     el("progress").textContent =
-      (m.credits % 4) + " of 4 toward your next Free Gram";
+      m.credits && m.credits % 4 === 0
+        ? "4 of 4 complete · Show staff to redeem"
+        : (m.credits % 4) + " of 4 toward your next Free Gram";
     el("entry").hidden = true;
     el("card").hidden = !el("handoff").hidden;
     el("wallet").hidden = !m.wallet || !/^[a-f0-9]{64}$/.test(m.ticket);
@@ -151,4 +155,35 @@ el("back").onclick = () => {
   el("handoff").hidden = true;
   el("card").hidden = false;
   load();
+};
+
+el("reminders").onchange = async (e) => {
+  const box = e.target,
+    enabled = box.checked;
+  box.disabled = true;
+  el("reminderStatus").textContent = "Saving…";
+  try {
+    const key = localStorage.getItem(storage);
+    const body = new URLSearchParams({
+      key,
+      action: "preferences",
+      reminders: enabled ? "on" : "off",
+    });
+    const r = await fetch(endpoint, {
+      method: "POST",
+      body,
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!r.ok || (await r.json()).enabled !== enabled) throw Error();
+    box.checked = enabled;
+    el("reminderStatus").textContent = enabled
+      ? "Wallet reminders on."
+      : "Wallet reminders off.";
+  } catch {
+    box.checked = !enabled;
+    el("reminderStatus").textContent =
+      "Couldn’t save this change. Refresh and try again.";
+  } finally {
+    box.disabled = false;
+  }
 };

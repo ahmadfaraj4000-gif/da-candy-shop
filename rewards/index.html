@@ -280,12 +280,14 @@
       footer {
         padding: 10px;
       }
+      #reminderStatus:empty,
+      .age-row[hidden],
       #message:empty {
         display: none;
       }
     </style>
     <script defer src="./qrcode.js"></script>
-    <script defer src="./card.js?v=wallet3"></script>
+    <script defer src="./card.js?v=wallet5"></script>
   </head>
   <body>
     <main>
@@ -362,6 +364,18 @@
           Keep a screenshot as a backup before clearing browser data.</small
         >
         <button id="refresh">Refresh balance</button>
+        <label class="age-row" id="reminderRow" hidden
+          ><input
+            id="reminders"
+            type="checkbox"
+            aria-describedby="reminderInfo"
+          /><span>Wallet reminders</span></label
+        >
+        <small id="reminderInfo" hidden
+          >One reminder per unclaimed reward after 3 days and one for partial
+          progress after 7 days without a purchase. Turn both off here
+          anytime.</small
+        ><small id="reminderStatus" role="status"></small>
       </section>
       <section id="handoff" hidden>
         <div>↗</div>
