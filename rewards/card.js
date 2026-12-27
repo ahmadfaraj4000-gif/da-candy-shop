@@ -19,8 +19,7 @@ async function load(join = false, claim = false) {
   try {
     let key = localStorage.getItem(storage);
     if (!key && !join && !claim) return;
-    if (!join && el("card").hidden && el("handoff").hidden)
-      el("entry").hidden = true;
+    if (!join && el("card").hidden) el("entry").hidden = true;
     el("restore").hidden = true;
     if (!key) {
       key = Array.from(crypto.getRandomValues(new Uint8Array(32)), (v) =>
@@ -56,9 +55,9 @@ async function load(join = false, claim = false) {
     if (m?.inactive || !m) {
       localStorage.removeItem(storage);
       expires = 0;
-      el("wallet").removeAttribute("href");
+      dialog.close();
       el("retry").removeAttribute("href");
-      el("handoff").hidden = el("card").hidden = true;
+      el("card").hidden = true;
       el("entry").hidden = false;
       el("join").reset();
       if (m?.inactive) {
@@ -95,19 +94,27 @@ async function load(join = false, claim = false) {
       (Math.floor(m.credits / 4) === 1
         ? " Free Gram available"
         : " Free Grams available");
-    el("steps").src = el("returnSteps").src =
-      "./step" + (m.credits && !(m.credits % 4) ? 4 : m.credits % 4) + ".png";
+    const count = m.credits && m.credits % 4 === 0 ? 4 : m.credits % 4;
+    el("steps")
+      .querySelectorAll("span")
+      .forEach((step, i) => {
+        step.classList.toggle("earned", i < count);
+        if (i < 3) step.textContent = i < count ? "✓" : String(i + 1);
+      });
     el("progress").textContent =
       m.credits && m.credits % 4 === 0
         ? "4 of 4 complete · Show staff to redeem"
         : (m.credits % 4) + " of 4 toward your next Free Gram";
     el("entry").hidden = true;
-    el("card").hidden = !el("handoff").hidden;
+    el("card").hidden = false;
     el("wallet").hidden = !m.wallet || !/^[a-f0-9]{64}$/.test(m.ticket);
-    if (!el("wallet").hidden) {
+    if (el("wallet").hidden) {
+      dialog.close();
+      expires = 0;
+      el("retry").removeAttribute("href");
+    } else {
       expires = Date.now() + m.validFor - 15000;
-      el("wallet").href = el("retry").href =
-        endpoint + "/pass/" + m.ticket + ".pkpass";
+      el("retry").href = endpoint + "/pass/" + m.ticket + ".pkpass";
     }
   } catch {
     el("restore").hidden = !!recovery;
@@ -129,37 +136,67 @@ el("refresh").onclick = () => load();
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) load();
 });
-load();
-
-// Leave the actual navigation to Safari. The browser must receive a direct tap.
-for (const id of ["wallet", "retry"]) {
-  el(id).addEventListener("click", async (event) => {
-    if (!expires || Date.now() >= expires) {
-      event.preventDefault();
-      await load();
-      if (Date.now() < expires)
-        el("message").textContent =
-          "Your link is ready. Tap again to open the pass.";
-      return;
-    }
-    setTimeout(() => {
-      el("card").hidden = true;
-      el("handoff").hidden = false;
-      el("message").textContent = "";
-      window.scrollTo(0, 0);
-    }, 0);
-  });
+const dialog = el("handoff");
+let timer;
+const originalTitle = el("walletTitle").textContent;
+const originalInstructions = el("instructions").innerHTML;
+function showStep(step) {
+  clearTimeout(timer);
+  const waiting = step === "opening" || step === "loading",
+    failed = step === "expired",
+    check = step === "check";
+  el("opening").hidden = !waiting;
+  el("opening").textContent =
+    step === "loading" ? "Refreshing your link…" : "Opening Apple Wallet…";
+  el("walletTitle").textContent = check
+    ? "Check Apple Wallet"
+    : failed
+      ? "Link unavailable"
+      : originalTitle;
+  el("instructions").innerHTML = check
+    ? "Tap <strong>Add</strong> to finish saving your card. Then look for Da Candy Shop Rewards in Wallet."
+    : failed
+      ? "Check your connection and refresh your link to try again."
+      : originalInstructions;
+  el("help").hidden = !check;
+  el("retry").hidden = waiting || failed;
+  el("renew").hidden = !failed;
 }
+async function prepare() {
+  if (Date.now() >= expires) {
+    showStep("loading");
+    await load();
+  }
+  if (dialog.open) showStep(Date.now() < expires ? "ready" : "expired");
+}
+el("wallet").onclick = () => {
+  dialog.showModal();
+  prepare();
+};
+el("renew").onclick = prepare;
+el("closeWallet").onclick = () => dialog.close();
+dialog.onclose = () => clearTimeout(timer);
+el("back").onclick = () => dialog.close();
+dialog.onclick = (e) => {
+  if (e.target === dialog) dialog.close();
+};
+// Preserve native same-tab navigation from the badge tap. No installation signal is available here.
+el("retry").onclick = (event) => {
+  if (Date.now() >= expires) {
+    event.preventDefault();
+    prepare();
+    return;
+  }
+  timer = setTimeout(() => {
+    showStep("opening");
+    timer = setTimeout(() => showStep("check"), 1100);
+  }, 0);
+};
+load();
 el("restoreButton").onclick = () => load();
 window.addEventListener("pageshow", (e) => {
   if (e.persisted) load();
 });
-el("back").onclick = () => {
-  el("handoff").hidden = true;
-  el("card").hidden = false;
-  load();
-};
-
 el("reminders").onchange = async (e) => {
   const box = e.target,
     enabled = box.checked;

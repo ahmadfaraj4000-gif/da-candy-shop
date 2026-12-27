@@ -7,283 +7,103 @@
     <meta name="robots" content="noindex" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; style-src 'unsafe-inline'; connect-src https://opulent-panda-156.convex.site; form-action https://opulent-panda-156.convex.site; base-uri 'none'"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://opulent-panda-156.convex.site; form-action https://opulent-panda-156.convex.site; base-uri 'none'"
     />
     <title>Rewards · Da Candy Shop</title>
+    <link rel="stylesheet" href="/styles.css?v=compact-type-1" />
     <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background:
-          radial-gradient(ellipse at top, #23320f, transparent 55%), #090a08;
-        color: white;
-        font:
-          16px/1.5 system-ui,
-          sans-serif;
-        min-height: 100svh;
-        text-align: center;
-        padding: 24px 16px;
-      }
-      main {
-        max-width: 430px;
-        margin: auto;
-      }
-      img {
-        width: 164px;
-      }
-      section,
-      form {
-        display: grid;
-        gap: 16px;
-      }
-      [hidden] {
-        display: none;
-      }
-      section {
-        background: #141611;
-        border: 1px solid #39402d;
-        padding: clamp(18px, 5vw, 32px);
-        border-radius: 24px;
-        box-shadow: 0 20px 48px #0006;
-      }
-      p,
-      h1 {
-        margin: 0;
-      }
-      h1 {
-        font-size: clamp(30px, 8vw, 40px);
-        line-height: 1.05;
-        letter-spacing: -0.045em;
-        overflow-wrap: anywhere;
-      }
-      p,
-      small {
-        color: #c5cbbd;
-      }
-      strong,
-      a,
-      output {
-        color: #bef636;
-      }
-      label {
-        text-align: left;
-      }
-      input,
-      button {
-        font: inherit;
-        border-radius: 12px;
-        padding: 14px;
-      }
-      input[type="text"] {
-        width: 100%;
-        background: #080a06;
-        border: 1px solid #636955;
-        color: white;
-        margin-top: 6px;
-      }
-      .age-row {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        min-height: 52px;
-        padding: 12px 14px;
-        background: #10150e;
-        border: 1px solid #425039;
-        border-radius: 12px;
-        cursor: pointer;
-        font-size: 16px;
-        line-height: 22px;
-      }
-      .age-row:has(:checked) {
-        background: #1d2d13;
-        border-color: #8bd531;
-      }
-      .age-row:focus-within {
-        outline: 2px solid #bcff65;
-        outline-offset: 3px;
-      }
-      .age-row input[type="checkbox"] {
-        appearance: none;
-        -webkit-appearance: none;
-        box-sizing: border-box;
-        flex: 0 0 22px;
-        width: 22px;
-        height: 22px;
-        padding: 0;
-        margin: 0;
-        border: 2px solid #a1af97;
-        border-radius: 6px;
-        background: #090c08;
-        display: grid;
-        place-content: center;
-        cursor: pointer;
-      }
-      .age-row input[type="checkbox"]:checked {
-        background: #a4ed27;
-        border-color: #a4ed27;
-      }
-      .age-row input:checked::after {
-        content: "";
-        display: block;
-        width: 10px;
-        height: 5px;
-        border: solid #112004;
-        border-width: 0 0 3px 3px;
-        transform: translateY(-1px) rotate(-45deg);
-      }
-      .age-row span {
-        display: block;
-      }
-      .wallet-link {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 54px;
-        background: #000;
-        border: 1px solid #aaa;
-        color: white;
-        font-weight: 750;
-        border-radius: 12px;
-        text-decoration: none;
-        padding: 12px;
-        cursor: pointer;
-      }
-      .wallet-link:focus-visible {
-        outline: 3px solid #a4ed27;
-      }
-      #retry {
-        background: #a4ed27;
-        color: #101508;
-        border: 0;
-      }
-      #restore {
-        color: #f4f1e8;
-      }
-      #restore button {
-        width: 100%;
-        margin-top: 12px;
-      }
-      button {
-        border: 0;
-        background: #bef636;
-        color: #101508;
-        font-weight: 750;
-        cursor: pointer;
-      }
-      button:disabled {
-        opacity: 0.55;
-      }
-      #qr svg {
-        width: min(100%, 240px);
-        height: auto;
-        display: block;
-        margin: auto;
-      }
-      code {
-        letter-spacing: 0.045em;
-      }
-      footer {
-        padding: 22px;
-        font-size: 0.86rem;
-      }
-      output {
-        display: block;
-        padding-top: 10px;
-      }
-      meter {
-        width: 100%;
-        height: 18px;
-        accent-color: #bef636;
-      }
-      small {
-        font-size: 13px;
-      }
       @font-face {
         font-family: DMS;
         src: url(./dm.woff2);
         font-weight: 100 1000;
       }
       body {
-        font-family: DMS, system-ui;
-        padding: 10px 14px;
-        color: #f4f1e8;
-        background:
-          radial-gradient(ellipse at 50% 0, #223717, transparent 50%), #070907;
+        font:
+          16px/1.5 DMS,
+          Arial,
+          sans-serif;
+        text-align: center;
+        padding: 12px 16px;
+      }
+      main {
+        max-width: 430px;
+        margin: auto;
+      }
+      main > a img {
+        width: 132px;
+        margin: 0 auto 16px;
+      }
+      [hidden],
+      #handoff:not([open]),
+      #reminderStatus:empty,
+      #message:empty {
+        display: none !important;
+      }
+      section,
+      form {
+        display: grid;
+        gap: 16px;
       }
       section {
-        padding: 22px;
-        gap: 14px;
-        background: linear-gradient(150deg, #171d15, #0d100c);
-        border-color: #34422d;
-        overflow: hidden;
+        background: var(--surface);
+        border-radius: 20px;
+        padding: clamp(16px, 5vw, 24px);
       }
-      strong,
-      a {
-        color: #a4ed27;
-      }
-      button {
-        background: #a4ed27;
-        min-height: 50px;
-      }
-      section > strong {
-        font-size: 12px;
-        letter-spacing: 0.18em;
-        font-weight: 800;
+      h1,
+      p,
+      section .eyebrow {
+        margin: 0;
       }
       h1 {
-        font-weight: 850;
-        font-size: clamp(32px, 9vw, 40px);
-      }
-      .strip {
-        width: calc(100% + 44px);
-        margin: 0 -22px;
-        display: block;
+        font-size: clamp(26px, 7vw, 32px);
+        line-height: 1.1;
+        letter-spacing: -0.04em;
       }
       p {
         font-size: 15px;
+        line-height: 1.5;
+      }
+      small,
+      footer,
+      code {
+        font-size: 13px;
+        color: var(--muted);
       }
       label {
+        text-align: left;
         font-weight: 650;
       }
       input[type="text"] {
-        border-color: #66745d;
+        display: block;
+        width: 100%;
+        margin-top: 6px;
+        padding: 14px;
+        background: var(--checkout-field);
+        color: var(--text);
+        border: 1px solid var(--checkout-field-border);
+        border-radius: 12px;
+      }
+      .age-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 48px;
+        cursor: pointer;
+      }
+      .age-row input {
+        width: 22px;
+        height: 22px;
+        accent-color: var(--accent);
+        margin: 0;
       }
       #qr svg {
         width: min(100%, 200px);
-        border-radius: 14px;
+        height: auto;
+        margin: 0 auto 6px;
+        border-radius: 12px;
       }
       #card {
-        gap: 11px;
-      }
-      #card .strip {
-        margin-bottom: 2px;
-      }
-      #refresh,
-      #back {
-        background: #1a2316;
-        color: #bbf966;
-        border: 1px solid #425432;
-      }
-      #handoff > div {
-        width: 68px;
-        height: 68px;
-        display: grid;
-        place-items: center;
-        border-radius: 50%;
-        margin: auto;
-        background: #a4ed27;
-        color: #11200b;
-        font-size: 36px;
-      }
-      footer {
-        padding: 10px;
-      }
-      #reminderStatus:empty,
-      .age-row[hidden],
-      #message:empty {
-        display: none;
+        gap: 12px;
       }
       .card-meta {
         display: flex;
@@ -293,16 +113,114 @@
         font-size: 13px;
       }
       .card-meta strong {
-        font-size: 12px;
+        font-size: 11px;
         letter-spacing: 0.12em;
+        color: var(--muted);
       }
-      .card-meta span {
+      #refresh {
+        background: transparent;
+        color: var(--accent);
+        border: 0;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      #reminderRow {
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+      }
+      #reminderInfo {
+        text-align: left;
+      }
+      #restore,
+      output,
+      footer {
+        display: block;
+        padding: 16px;
+      }
+      button:disabled {
+        opacity: 0.6;
+      }
+      #handoff .promotion-popup-card {
+        font-family: DMS, Arial, sans-serif;
+      }
+      #walletTitle:focus {
+        outline: none;
+      }
+      #instructions {
+        margin-top: 12px;
+        text-wrap: balance;
+      }
+      #instructions strong {
+        color: var(--accent);
+      }
+      #retry {
+        display: block;
+        width: min(190px, 100%);
+        margin: 4px auto;
+      }
+      #retry img {
+        width: 100%;
+      }
+      #opening {
+        margin-top: 20px;
+      }
+      #opening:before {
+        content: "";
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid var(--line-strong);
+        border-top-color: var(--accent);
+        border-radius: 50%;
+        vertical-align: middle;
+        margin-right: 10px;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #opening:before {
+          animation: none;
+        }
+      }
+      .checks {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 4px 0;
+      }
+      #handoff .promotion-popup-card, section {
+        border: 1px solid var(--accent);
+      }
+      #handoff #back {
+        color: var(--accent);
+        border: 1px solid var(--accent);
+      }
+      .checks span {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border: 1px solid var(--accent);
+        border-radius: 50%;
         font-weight: 700;
-        color: #f4f1e8;
+      }
+      .checks i {
+        width: 12%;
+        height: 1px;
+        background: var(--line-strong);
+      }
+      .checks .earned {
+        color: var(--bg);
+        background: var(--accent);
+        border-color: var(--accent);
       }
     </style>
     <script defer src="./qrcode.js"></script>
-    <script defer src="./card.js?v=wallet7"></script>
+    <script defer src="./card.js?v=wallet9"></script>
   </head>
   <body>
     <main>
@@ -310,24 +228,36 @@
         ><img src="/assets/logos/da-candy-shop-logo.webp" alt="Da Candy Shop"
       /></a>
       <section id="recovery" hidden>
-        <strong>SHOP REWARDS</strong>
+        <strong class="eyebrow">Shop rewards</strong>
         <h1>Restore your card</h1>
         <p>
           Use this only if a staff member just verified your membership and
           showed you the recovery QR. Your existing balance and history will
           stay with your card.
         </p>
-        <button id="claim">Restore on this device</button
-        ><button id="cancelRecovery">Cancel</button>
+        <button class="btn primary" id="claim">Restore on this device</button
+        ><button class="btn ghost" id="cancelRecovery">Cancel</button>
       </section>
       <section id="entry">
-        <strong>SHOP REWARDS</strong>
-        <h1>Make every<br />visit count.</h1>
-        <img
-          class="strip"
-          src="./step0.png"
-          alt="Four purchases unlock a Free Gram"
-        />
+        <strong class="eyebrow">Shop rewards</strong>
+        <h1>Make every visit count.</h1>
+        <div class="checks" aria-hidden="true">
+          <span>1</span><i></i><span>2</span><i></i><span>3</span><i></i
+          ><span
+            ><svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C2 8 5-2 10 5L12 8C22 8 19-2 14 5Z"
+              /></svg
+          ></span>
+        </div>
         <p>
           Earn a Free Gram every 4 purchases. Show your card at pickup or in
           store. No minimum.
@@ -351,12 +281,12 @@
               value="21"
             /><span>I’m 21 or older</span></label
           >
-          <button id="create">Get my free card</button>
+          <button class="btn primary" id="create">Get my free card</button>
         </form>
         <small
-          >No account needed. We store your nickname and rewards history. This
-          browser remembers your card. Already joined? Open this page in the
-          original browser or ask staff to look up your card.</small
+          >No account or Wallet needed. We save your nickname and rewards
+          history. Scan again in this browser to open your card. If you switch
+          browsers, ask staff to restore it.</small
         >
       </section>
       <section id="card" hidden>
@@ -364,7 +294,23 @@
           <strong>MEMBER CARD</strong><span id="claimed"></span>
         </div>
         <h1 id="member"></h1>
-        <img id="steps" class="strip" alt="" />
+        <div id="steps" class="checks" aria-hidden="true">
+          <span>1</span><i></i><span>2</span><i></i><span>3</span><i></i
+          ><span
+            ><svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C2 8 5-2 10 5L12 8C22 8 19-2 14 5Z"
+              /></svg
+          ></span>
+        </div>
         <div>
           <div id="qr" aria-label="Your member QR code"></div>
           <code id="code"></code>
@@ -373,13 +319,31 @@
           <strong id="ready"></strong>
           <p id="progress"></p>
         </div>
-        <a class="wallet-link" id="wallet" hidden referrerpolicy="no-referrer"
-          >Add to Apple Wallet</a
+        <p>
+          Show this QR code to staff. Scan the shop sign again in this browser
+          to reopen your card. Wallet is optional.
+        </p>
+        <button
+          class="btn primary"
+          id="wallet"
+          hidden
+          aria-haspopup="dialog"
+          aria-controls="handoff"
         >
-        <small
-          >Show this code to staff. Save rewards for later or use one at a time.
-          Keep a screenshot as a backup before clearing browser data.</small
-        >
+          <svg
+            aria-hidden="true"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="2"
+            stroke-linejoin="round"
+          >
+            <path d="M20 8V4H5a2 2 0 0 0 0 4h16v12H5a2 2 0 0 1-2-2V6" />
+            <path d="M21 12h-5v4h5" /></svg
+          >Apple Wallet
+        </button>
         <button id="refresh">Refresh balance</button>
         <label class="age-row" id="reminderRow" hidden
           ><input
@@ -393,22 +357,47 @@
           unclaimed Free Gram. Turn reminders off anytime.</small
         ><small id="reminderStatus" role="status"></small>
       </section>
-      <section id="handoff" hidden>
-        <div>↗</div>
-        <strong>WALLET PASS</strong>
-        <h1>Check your<br />Apple Wallet</h1>
-        <p>
-          Tap Add on the pass, then look for Da Candy Shop Rewards in Wallet.
-        </p>
-        <img class="strip" id="returnSteps" alt="" /><small
-          >If no pass appears, open this page in Safari on your iPhone and try
-          again.</small
-        ><a class="wallet-link" id="retry" referrerpolicy="no-referrer"
-          >Show pass again</a
-        ><button id="back">Back to my card</button>
-      </section>
+      <dialog
+        id="handoff"
+        class="promotion-popup"
+        aria-labelledby="walletTitle"
+        aria-describedby="instructions"
+      >
+        <div class="promotion-popup-card">
+          <button
+            class="promotion-popup-close"
+            id="closeWallet"
+            aria-label="Close Wallet instructions"
+          >
+            ×
+          </button>
+          <div aria-live="polite">
+            <h2 tabindex="-1" autofocus id="walletTitle">
+              Save to Apple Wallet
+            </h2>
+            <p id="instructions">
+              Tap the badge below, then tap <strong>Add</strong> in Apple
+              Wallet.
+            </p>
+            <div id="opening" hidden>Opening Apple Wallet…</div>
+          </div>
+          <a id="retry" referrerpolicy="no-referrer"
+            ><img src="./add-to-apple-wallet.svg" alt="Add to Apple Wallet"
+          /></a>
+          <small id="help" hidden
+            >Didn’t see the pass? Open this page in Safari on your iPhone and
+            tap the badge again.</small
+          >
+          <button class="btn primary" id="renew" hidden>
+            Refresh Wallet link
+          </button>
+          <button class="btn ghost" id="back">Back to my card</button>
+        </div>
+      </dialog>
       <div id="restore" hidden>
-        <button id="restoreButton">Try loading my card again</button>
+        <button class="btn primary" id="restoreButton">
+          Try loading my card again
+        </button>
       </div>
       <output id="message" role="status"></output
       ><noscript>Enable JavaScript to open your rewards card.</noscript>
