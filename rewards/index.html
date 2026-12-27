@@ -285,13 +285,24 @@
       }
     </style>
     <script defer src="./qrcode.js"></script>
-    <script defer src="./card.js?v=wallet2"></script>
+    <script defer src="./card.js?v=wallet3"></script>
   </head>
   <body>
     <main>
       <a href="/"
         ><img src="/assets/logos/da-candy-shop-logo.webp" alt="Da Candy Shop"
       /></a>
+      <section id="recovery" hidden>
+        <strong>SHOP REWARDS</strong>
+        <h1>Restore your card</h1>
+        <p>
+          Use this only if a staff member just verified your membership and
+          showed you the recovery QR. Your existing balance and history will
+          stay with your card.
+        </p>
+        <button id="claim">Restore on this device</button
+        ><button id="cancelRecovery">Cancel</button>
+      </section>
       <section id="entry">
         <strong>SHOP REWARDS</strong>
         <h1>Make every<br />visit count.</h1>

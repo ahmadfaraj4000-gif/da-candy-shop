@@ -1,15 +1,24 @@
 const el = (id) => document.getElementById(id);
 const storage = "dcs-rewards-v1";
 const endpoint = "https://opulent-panda-156.convex.site/rewards";
+let recovery = location.hash.match(/^#recover=([0-9a-f]{64})$/)?.[1];
+if (recovery) {
+  history.replaceState(null, "", location.pathname);
+  el("entry").hidden = true;
+  el("recovery").hidden = false;
+}
+el("claim").onclick = () => load(false, true);
+el("cancelRecovery").onclick = () => location.replace(location.pathname);
 let expires = 0;
 let busy = false;
-async function load(join = false) {
+async function load(join = false, claim = false) {
+  if (recovery && !claim) return;
   if (busy) return;
   busy = true;
-  el("create").disabled = el("refresh").disabled = true;
+  el("claim").disabled = el("create").disabled = el("refresh").disabled = true;
   try {
     let key = localStorage.getItem(storage);
-    if (!key && !join) return;
+    if (!key && !join && !claim) return;
     if (!join && el("card").hidden && el("handoff").hidden)
       el("entry").hidden = true;
     el("restore").hidden = true;
@@ -27,6 +36,10 @@ async function load(join = false) {
       : new URLSearchParams();
     body.set("action", join ? "join" : "read");
     body.set("key", key);
+    if (claim) {
+      body.set("action", "recover");
+      body.set("secret", recovery);
+    }
     const response = await fetch(endpoint, {
       method: "POST",
       body,
@@ -35,7 +48,24 @@ async function load(join = false) {
     if (!response.ok) throw Error();
     const m = await response.json();
     el("message").textContent = m?.error || "";
-    if (!m) {
+    if (claim) {
+      if (m?.error) return;
+      recovery = undefined;
+      el("recovery").hidden = true;
+    }
+    if (m?.inactive || !m) {
+      localStorage.removeItem(storage);
+      expires = 0;
+      el("wallet").removeAttribute("href");
+      el("retry").removeAttribute("href");
+      el("handoff").hidden = el("card").hidden = true;
+      el("entry").hidden = false;
+      el("join").reset();
+      if (m?.inactive) {
+        el("message").textContent =
+          "This membership was closed. You may join again for a new card.";
+        return;
+      }
       el("message").textContent =
         "We couldn’t find this saved card. If you’ve already joined, ask staff to look up your card.";
       el("entry").hidden = false;
@@ -73,12 +103,15 @@ async function load(join = false) {
         endpoint + "/pass/" + m.ticket + ".pkpass";
     }
   } catch {
-    el("restore").hidden = false;
+    el("restore").hidden = !!recovery;
     el("message").textContent =
       "Couldn’t update your card. Allow browser storage, check your connection and try again.";
   } finally {
     busy = false;
-    el("create").disabled = el("refresh").disabled = false;
+    el("claim").disabled =
+      el("create").disabled =
+      el("refresh").disabled =
+        false;
   }
 }
 el("join").addEventListener("submit", (e) => {
