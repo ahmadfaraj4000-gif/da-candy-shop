@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'unsafe-inline'; connect-src https://opulent-panda-156.convex.site; form-action https://opulent-panda-156.convex.site; base-uri 'none'"
+    />
+    <title>Rewards · Da Candy Shop</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at top, #23320f, transparent 55%), #090a08;
+        color: white;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        min-height: 100svh;
+        text-align: center;
+        padding: 24px 16px;
+      }
+      main {
+        max-width: 430px;
+        margin: auto;
+      }
+      img {
+        width: 164px;
+      }
+      section,
+      form {
+        display: grid;
+        gap: 16px;
+      }
+      [hidden] {
+        display: none;
+      }
+      section {
+        background: #141611;
+        border: 1px solid #39402d;
+        padding: clamp(18px, 5vw, 32px);
+        border-radius: 24px;
+        box-shadow: 0 20px 48px #0006;
+      }
+      p,
+      h1 {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(30px, 8vw, 40px);
+        line-height: 1.05;
+        letter-spacing: -0.045em;
+        overflow-wrap: anywhere;
+      }
+      p,
+      small {
+        color: #c5cbbd;
+      }
+      strong,
+      a,
+      output {
+        color: #bef636;
+      }
+      label {
+        text-align: left;
+      }
+      input,
+      button {
+        font: inherit;
+        border-radius: 12px;
+        padding: 14px;
+      }
+      input[type="text"] {
+        width: 100%;
+        background: #080a06;
+        border: 1px solid #636955;
+        color: white;
+        margin-top: 6px;
+      }
+      input[type="checkbox"] {
+        accent-color: #bef636;
+        transform: scale(1.4);
+        margin-right: 9px;
+      }
+      button {
+        border: 0;
+        background: #bef636;
+        color: #101508;
+        font-weight: 750;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.55;
+      }
+      #wallet button {
+        background: black;
+        color: white;
+        border: 1px solid #aaa;
+      }
+      #qr svg {
+        width: min(100%, 240px);
+        height: auto;
+        display: block;
+        margin: auto;
+      }
+      code {
+        letter-spacing: 0.045em;
+      }
+      footer {
+        padding: 22px;
+        font-size: 0.86rem;
+      }
+      output {
+        display: block;
+        padding-top: 10px;
+      }
+      meter {
+        width: 100%;
+        height: 18px;
+        accent-color: #bef636;
+      }
+      small {
+        font-size: 13px;
+      }
+      @font-face {
+        font-family: DMS;
+        src: url(./dm.woff2);
+        font-weight: 100 1000;
+      }
+      body {
+        font-family: DMS, system-ui;
+        padding: 10px 14px;
+        color: #f4f1e8;
+        background:
+          radial-gradient(ellipse at 50% 0, #223717, transparent 50%), #070907;
+      }
+      section {
+        padding: 22px;
+        gap: 14px;
+        background: linear-gradient(150deg, #171d15, #0d100c);
+        border-color: #34422d;
+        overflow: hidden;
+      }
+      strong,
+      a {
+        color: #a4ed27;
+      }
+      button {
+        background: #a4ed27;
+        min-height: 50px;
+      }
+      section > strong {
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        font-weight: 800;
+      }
+      h1 {
+        font-weight: 850;
+        font-size: clamp(32px, 9vw, 40px);
+      }
+      .strip {
+        width: calc(100% + 44px);
+        margin: 0 -22px;
+        display: block;
+      }
+      p {
+        font-size: 15px;
+      }
+      label {
+        font-weight: 650;
+      }
+      input[type="text"] {
+        border-color: #66745d;
+      }
+      #qr svg {
+        width: min(100%, 200px);
+        border-radius: 14px;
+      }
+      #card {
+        gap: 11px;
+      }
+      #card .strip {
+        margin-bottom: 2px;
+      }
+      #refresh,
+      #back {
+        background: #1a2316;
+        color: #bbf966;
+        border: 1px solid #425432;
+      }
+      #handoff > div {
+        width: 68px;
+        height: 68px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        margin: auto;
+        background: #a4ed27;
+        color: #11200b;
+        font-size: 36px;
+      }
+      footer {
+        padding: 10px;
+      }
+      #message:empty {
+        display: none;
+      }
+    </style>
+    <script defer src="./qrcode.js"></script>
+    <script defer src="./card.js"></script>
+  </head>
+  <body>
+    <main>
+      <a href="/"
+        ><img src="/assets/logos/da-candy-shop-logo.webp" alt="Da Candy Shop"
+      /></a>
+      <section id="entry">
+        <strong>SHOP REWARDS</strong>
+        <h1>Make every<br />visit count.</h1>
+        <img
+          class="strip"
+          src="./step0.png"
+          alt="Four purchases unlock one reward"
+        />
+        <p>
+          Earn a reward every 4 purchases. Show your card at pickup or in store.
+          No minimum.
+        </p>
+        <form id="join" method="post">
+          <label
+            >First name or nickname<input
+              type="text"
+              required
+              maxlength="32"
+              name="nickname"
+              placeholder="Name for your card"
+              autocomplete="off"
+          /></label>
+          <label
+            ><input type="checkbox" required name="age" value="21" />I’m 21 or
+            older</label
+          >
+          <button id="create">Get my free card</button>
+        </form>
+        <small
+          >No account needed. We store your nickname and rewards history. This
+          browser remembers your card. Use a personal device.</small
+        >
+      </section>
+      <section id="card" hidden>
+        <strong>MEMBER CARD</strong>
+        <h1 id="member"></h1>
+        <img id="steps" class="strip" alt="" />
+        <div>
+          <div id="qr" aria-label="Your member QR code"></div>
+          <code id="code"></code>
+        </div>
+        <div>
+          <strong id="ready"></strong>
+          <p id="progress"></p>
+        </div>
+        <form
+          id="wallet"
+          hidden
+          method="post"
+          action="https://opulent-panda-156.convex.site/rewards"
+        >
+          <input type="hidden" name="action" value="wallet" /><input
+            type="hidden"
+            name="key"
+          />
+          <button>Add to Apple Wallet</button>
+        </form>
+        <small
+          >Show this code to staff. Save rewards for later or use one at a time.
+          Keep a screenshot as a backup before clearing browser data.</small
+        >
+        <button id="refresh">Refresh balance</button>
+      </section>
+      <section id="handoff" hidden>
+        <div>↗</div>
+        <strong>WALLET PASS</strong>
+        <h1>Check your<br />Apple Wallet</h1>
+        <p>
+          Tap Add on the pass, then look for Da Candy Shop Rewards in Wallet.
+        </p>
+        <img class="strip" id="returnSteps" alt="" /><button id="retry">
+          Show pass again</button
+        ><button id="back">Back to my card</button>
+      </section>
+      <output id="message" role="status"></output
+      ><noscript>Enable JavaScript to open your rewards card.</noscript>
+      <footer><a href="/">Back to Da Candy Shop</a></footer>
+    </main>
+  </body>
+</html>
