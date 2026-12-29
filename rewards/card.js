@@ -55,8 +55,8 @@ async function load(join = false, claim = false) {
     if (m?.inactive || !m) {
       localStorage.removeItem(storage);
       expires = 0;
-      dialog.close();
-      el("retry").removeAttribute("href");
+      el("walletHint").textContent = "";
+      el("wallet").removeAttribute("href");
       el("card").hidden = true;
       el("entry").hidden = false;
       el("join").reset();
@@ -109,12 +109,12 @@ async function load(join = false, claim = false) {
     el("card").hidden = false;
     el("wallet").hidden = !m.wallet || !/^[a-f0-9]{64}$/.test(m.ticket);
     if (el("wallet").hidden) {
-      dialog.close();
+      el("walletHint").textContent = "";
       expires = 0;
-      el("retry").removeAttribute("href");
+      el("wallet").removeAttribute("href");
     } else {
       expires = Date.now() + m.validFor - 15000;
-      el("retry").href = endpoint + "/pass/" + m.ticket + ".pkpass";
+      el("wallet").href = endpoint + "/pass/" + m.ticket + ".pkpass";
     }
   } catch {
     el("restore").hidden = !!recovery;
@@ -136,61 +136,22 @@ el("refresh").onclick = () => load();
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) load();
 });
-const dialog = el("handoff");
-let timer;
-const originalTitle = el("walletTitle").textContent;
-const originalInstructions = el("instructions").innerHTML;
-function showStep(step) {
-  clearTimeout(timer);
-  const waiting = step === "opening" || step === "loading",
-    failed = step === "expired",
-    check = step === "check";
-  el("opening").hidden = !waiting;
-  el("opening").textContent =
-    step === "loading" ? "Refreshing your link…" : "Opening Apple Wallet…";
-  el("walletTitle").textContent = check
-    ? "Check Apple Wallet"
-    : failed
-      ? "Link unavailable"
-      : originalTitle;
-  el("instructions").innerHTML = check
-    ? "Tap <strong>Add</strong> to finish saving your card. Then look for Da Candy Shop Rewards in Wallet."
-    : failed
-      ? "Check your connection and refresh your link to try again."
-      : originalInstructions;
-  el("help").hidden = !check;
-  el("retry").hidden = waiting || failed;
-  el("renew").hidden = !failed;
-}
-async function prepare() {
-  if (Date.now() >= expires) {
-    showStep("loading");
-    await load();
-  }
-  if (dialog.open) showStep(Date.now() < expires ? "ready" : "expired");
-}
-el("wallet").onclick = () => {
-  dialog.showModal();
-  prepare();
-};
-el("renew").onclick = prepare;
-el("closeWallet").onclick = () => dialog.close();
-dialog.onclose = () => clearTimeout(timer);
-el("back").onclick = () => dialog.close();
-dialog.onclick = (e) => {
-  if (e.target === dialog) dialog.close();
-};
-// Preserve native same-tab navigation from the badge tap. No installation signal is available here.
-el("retry").onclick = (event) => {
-  if (Date.now() >= expires) {
+// Safari needs a direct user tap on the signed pass link.
+el("wallet").onclick = async (event) => {
+  const hint = el("walletHint");
+  if (Date.now() >= expires || busy) {
     event.preventDefault();
-    prepare();
+    hint.textContent = "Refreshing your Wallet link…";
+    if (!busy) await load();
+    if (!el("wallet").hidden && !el("card").hidden)
+      hint.textContent =
+        Date.now() < expires
+          ? "Tap the badge again to open your pass."
+          : "Tap the badge again to retry.";
     return;
   }
-  timer = setTimeout(() => {
-    showStep("opening");
-    timer = setTimeout(() => showStep("check"), 1100);
-  }, 0);
+  hint.textContent =
+    "Tap Add in Apple Wallet. If the pass didn’t open, try again in Safari.";
 };
 load();
 el("restoreButton").onclick = () => load();

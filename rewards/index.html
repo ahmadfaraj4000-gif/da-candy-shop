@@ -34,7 +34,6 @@
         margin: 0 auto 16px;
       }
       [hidden],
-      #handoff:not([open]),
       #reminderStatus:empty,
       #message:empty {
         display: none !important;
@@ -140,51 +139,20 @@
       button:disabled {
         opacity: 0.6;
       }
-      #handoff .promotion-popup-card {
-        font-family: DMS, Arial, sans-serif;
-      }
-      #walletTitle:focus {
-        outline: none;
-      }
-      #instructions {
-        margin-top: 12px;
-        text-wrap: balance;
-      }
-      #instructions strong {
-        color: var(--accent);
-      }
-      #retry {
+      #wallet {
         display: block;
-        width: min(190px, 100%);
-        margin: 4px auto;
+        width: min(204px, 100%);
+        margin: 6px auto;
       }
-      #retry img {
+      #wallet img {
         width: 100%;
       }
-      #opening {
-        margin-top: 20px;
+      #wallet:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
       }
-      #opening:before {
-        content: "";
-        display: inline-block;
-        width: 16px;
-        height: 16px;
-        border: 2px solid var(--line-strong);
-        border-top-color: var(--accent);
-        border-radius: 50%;
-        vertical-align: middle;
-        margin-right: 10px;
-        animation: spin 0.8s linear infinite;
-      }
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        #opening:before {
-          animation: none;
-        }
+      #walletHint:empty {
+        display: none;
       }
       .checks {
         display: flex;
@@ -192,11 +160,7 @@
         justify-content: center;
         margin: 4px 0;
       }
-      #handoff .promotion-popup-card, section {
-        border: 1px solid var(--accent);
-      }
-      #handoff #back {
-        color: var(--accent);
+      section {
         border: 1px solid var(--accent);
       }
       .checks span {
@@ -220,7 +184,7 @@
       }
     </style>
     <script defer src="./qrcode.js"></script>
-    <script defer src="./card.js?v=wallet9"></script>
+    <script defer src="./card.js?v=wallet10"></script>
   </head>
   <body>
     <main>
@@ -320,30 +284,13 @@
           <p id="progress"></p>
         </div>
         <p>
-          Show this QR code to staff. Scan the shop sign again in this browser
-          to reopen your card. Wallet is optional.
+          Show this code to staff. Scan the shop sign again in this browser to
+          reopen your card.
         </p>
-        <button
-          class="btn primary"
-          id="wallet"
-          hidden
-          aria-haspopup="dialog"
-          aria-controls="handoff"
-        >
-          <svg
-            aria-hidden="true"
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            fill="none"
-            stroke-width="2"
-            stroke-linejoin="round"
-          >
-            <path d="M20 8V4H5a2 2 0 0 0 0 4h16v12H5a2 2 0 0 1-2-2V6" />
-            <path d="M21 12h-5v4h5" /></svg
-          >Apple Wallet
-        </button>
+        <a id="wallet" hidden referrerpolicy="no-referrer"
+          ><img src="./add-to-apple-wallet.svg" alt="Add to Apple Wallet"
+        /></a>
+        <small role="status" id="walletHint"></small>
         <button id="refresh">Refresh balance</button>
         <label class="age-row" id="reminderRow" hidden
           ><input
@@ -357,43 +304,6 @@
           unclaimed Free Gram. Turn reminders off anytime.</small
         ><small id="reminderStatus" role="status"></small>
       </section>
-      <dialog
-        id="handoff"
-        class="promotion-popup"
-        aria-labelledby="walletTitle"
-        aria-describedby="instructions"
-      >
-        <div class="promotion-popup-card">
-          <button
-            class="promotion-popup-close"
-            id="closeWallet"
-            aria-label="Close Wallet instructions"
-          >
-            ×
-          </button>
-          <div aria-live="polite">
-            <h2 tabindex="-1" autofocus id="walletTitle">
-              Save to Apple Wallet
-            </h2>
-            <p id="instructions">
-              Tap the badge below, then tap <strong>Add</strong> in Apple
-              Wallet.
-            </p>
-            <div id="opening" hidden>Opening Apple Wallet…</div>
-          </div>
-          <a id="retry" referrerpolicy="no-referrer"
-            ><img src="./add-to-apple-wallet.svg" alt="Add to Apple Wallet"
-          /></a>
-          <small id="help" hidden
-            >Didn’t see the pass? Open this page in Safari on your iPhone and
-            tap the badge again.</small
-          >
-          <button class="btn primary" id="renew" hidden>
-            Refresh Wallet link
-          </button>
-          <button class="btn ghost" id="back">Back to my card</button>
-        </div>
-      </dialog>
       <div id="restore" hidden>
         <button class="btn primary" id="restoreButton">
           Try loading my card again
