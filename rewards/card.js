@@ -96,12 +96,8 @@ async function load(join = false, claim = false) {
         ? " Free $20 Eighth available"
         : " Free $20 Eighths available");
     const count = m.credits && m.credits % 10 === 0 ? 10 : m.credits % 10;
-    el("steps")
-      .querySelectorAll("span")
-      .forEach((step, i) => {
-        step.classList.toggle("earned", i < count);
-        step.textContent = i < count ? "✓" : String(i + 1);
-      });
+    el("steps").src = "./step" + count + ".png?v=burn1";
+    el("join").reset();
     el("progress").textContent =
       m.credits && m.credits % 10 === 0
         ? "10 of 10 complete · Redeem now or save for later"

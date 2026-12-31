@@ -54,6 +54,7 @@
         margin: 0;
       }
       h1 {
+        overflow-wrap: anywhere;
         font-size: clamp(26px, 7vw, 32px);
         line-height: 1.1;
         letter-spacing: -0.04em;
@@ -72,7 +73,8 @@
         text-align: left;
         font-weight: 650;
       }
-      input[type="text"] {
+      input[type="text"],
+      input[type="tel"] {
         display: block;
         width: 100%;
         margin-top: 6px;
@@ -157,33 +159,17 @@
         display: none;
       }
       .checks {
-        display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        justify-items: center;
-        max-width: 300px;
-        gap: 10px 4px;
-        margin: 8px auto;
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 14px;
       }
       section {
         border: 1px solid var(--accent);
       }
-      .checks span {
-        display: grid;
-        place-items: center;
-        width: 38px;
-        height: 38px;
-        border: 1px solid var(--accent);
-        border-radius: 50%;
-        font-weight: 700;
-      }
-      .checks .earned {
-        color: var(--bg);
-        background: var(--accent);
-        border-color: var(--accent);
-      }
     </style>
     <script defer src="./qrcode.js"></script>
-    <script defer src="./card.js?v=ten-v2"></script>
+    <script defer src="./card.js?v=ten-v3"></script>
   </head>
   <body>
     <main>
@@ -204,24 +190,36 @@
       <section id="entry">
         <strong class="eyebrow">Shop rewards</strong>
         <h1>Make every visit count.</h1>
-        <div class="checks" aria-hidden="true">
-          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span
-          ><span>6</span><span>7</span><span>8</span><span>9</span
-          ><span>10</span>
-        </div>
+        <img
+          class="checks"
+          width="750"
+          height="246"
+          src="./step0.png?v=burn1"
+          alt=""
+        />
         <p>
           Earn a Free $20 Eighth on your tenth purchase. Redeem it then or save
           it for later. Show your card at pickup or in store. No minimum.
         </p>
         <form id="join" method="post">
           <label
-            >First name or nickname<input
+            >Name<input
               type="text"
               required
-              maxlength="32"
+              maxlength="70"
               name="nickname"
-              placeholder="Name for your card"
-              autocomplete="off"
+              placeholder="Your name"
+              autocomplete="name"
+          /></label>
+          <label
+            >Phone number<input
+              type="tel"
+              name="phone"
+              autocomplete="tel"
+              inputmode="tel"
+              maxlength="22"
+              placeholder="(555) 555-0123"
+              required
           /></label>
           <label class="age-row" for="age"
             ><input
@@ -235,9 +233,9 @@
           <button class="btn primary" id="create">Get my free card</button>
         </form>
         <small
-          >No account or Wallet needed. We save your nickname and rewards
-          history. Scan again in this browser to open your card. If you switch
-          browsers, ask staff to restore it.</small
+          >We save your name, phone number and rewards history so staff can find
+          your card. Reminders go to Wallet. We won’t text you. Scan again in
+          this browser to reopen your card.</small
         >
       </section>
       <section id="card" hidden>
@@ -245,11 +243,14 @@
           <strong>MEMBER CARD</strong><span id="claimed"></span>
         </div>
         <h1 id="member"></h1>
-        <div id="steps" class="checks" aria-hidden="true">
-          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span
-          ><span>6</span><span>7</span><span>8</span><span>9</span
-          ><span>10</span>
-        </div>
+        <img
+          id="steps"
+          class="checks"
+          width="750"
+          height="246"
+          src="./step0.png?v=burn1"
+          alt=""
+        />
         <div>
           <div id="qr" aria-label="Your member QR code"></div>
           <code id="code"></code>
