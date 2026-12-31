@@ -139,11 +139,13 @@
       button:disabled {
         opacity: 0.6;
       }
+      #google,
       #wallet {
         display: block;
         width: min(204px, 100%);
         margin: 6px auto;
       }
+      #google img,
       #wallet img {
         width: 100%;
       }
@@ -155,10 +157,12 @@
         display: none;
       }
       .checks {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 4px 0;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        justify-items: center;
+        max-width: 300px;
+        gap: 10px 4px;
+        margin: 8px auto;
       }
       section {
         border: 1px solid var(--accent);
@@ -172,11 +176,6 @@
         border-radius: 50%;
         font-weight: 700;
       }
-      .checks i {
-        width: 12%;
-        height: 1px;
-        background: var(--line-strong);
-      }
       .checks .earned {
         color: var(--bg);
         background: var(--accent);
@@ -184,7 +183,7 @@
       }
     </style>
     <script defer src="./qrcode.js"></script>
-    <script defer src="./card.js?v=wallet10"></script>
+    <script defer src="./card.js?v=ten-v1"></script>
   </head>
   <body>
     <main>
@@ -206,25 +205,13 @@
         <strong class="eyebrow">Shop rewards</strong>
         <h1>Make every visit count.</h1>
         <div class="checks" aria-hidden="true">
-          <span>1</span><i></i><span>2</span><i></i><span>3</span><i></i
-          ><span
-            ><svg
-              width="19"
-              height="19"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C2 8 5-2 10 5L12 8C22 8 19-2 14 5Z"
-              /></svg
-          ></span>
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span
+          ><span>6</span><span>7</span><span>8</span><span>9</span
+          ><span>10</span>
         </div>
         <p>
-          Earn a Free Gram every 4 purchases. Show your card at pickup or in
-          store. No minimum.
+          Earn a Free $20 Eighth on your tenth purchase. Redeem it then or save
+          it for later. Show your card at pickup or in store. No minimum.
         </p>
         <form id="join" method="post">
           <label
@@ -259,21 +246,9 @@
         </div>
         <h1 id="member"></h1>
         <div id="steps" class="checks" aria-hidden="true">
-          <span>1</span><i></i><span>2</span><i></i><span>3</span><i></i
-          ><span
-            ><svg
-              width="19"
-              height="19"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C2 8 5-2 10 5L12 8C22 8 19-2 14 5Z"
-              /></svg
-          ></span>
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span
+          ><span>6</span><span>7</span><span>8</span><span>9</span
+          ><span>10</span>
         </div>
         <div>
           <div id="qr" aria-label="Your member QR code"></div>
@@ -290,6 +265,9 @@
         <a id="wallet" hidden referrerpolicy="no-referrer"
           ><img src="./add-to-apple-wallet.svg" alt="Add to Apple Wallet"
         /></a>
+        <a id="google" hidden referrerpolicy="no-referrer"
+          ><img src="./add-to-google-wallet.svg" alt="Add to Google Wallet"
+        /></a>
         <small role="status" id="walletHint"></small>
         <button id="refresh">Refresh balance</button>
         <label class="age-row" id="reminderRow" hidden
@@ -297,11 +275,11 @@
             id="reminders"
             type="checkbox"
             aria-describedby="reminderInfo"
-          /><span>Wallet reminders</span></label
+          /><span>Apple Wallet reminders</span></label
         >
         <small id="reminderInfo" hidden
           >After 72 hours, get one reminder about your next check or an
-          unclaimed Free Gram. Turn reminders off anytime.</small
+          unclaimed Free $20 Eighth. Turn reminders off anytime.</small
         ><small id="reminderStatus" role="status"></small>
       </section>
       <div id="restore" hidden>

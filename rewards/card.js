@@ -88,33 +88,38 @@ async function load(join = false, claim = false) {
     el("code").textContent = m.code;
     el("claimed").textContent =
       (m.redeemed ?? 0) +
-      (m.redeemed === 1 ? " gram claimed" : " grams claimed");
+      (m.redeemed === 1 ? " reward claimed" : " rewards claimed");
     el("ready").textContent =
-      Math.floor(m.credits / 4) +
-      (Math.floor(m.credits / 4) === 1
-        ? " Free Gram available"
-        : " Free Grams available");
-    const count = m.credits && m.credits % 4 === 0 ? 4 : m.credits % 4;
+      Math.floor(m.credits / 10) +
+      (Math.floor(m.credits / 10) === 1
+        ? " Free $20 Eighth available"
+        : " Free $20 Eighths available");
+    const count = m.credits && m.credits % 10 === 0 ? 10 : m.credits % 10;
     el("steps")
       .querySelectorAll("span")
       .forEach((step, i) => {
         step.classList.toggle("earned", i < count);
-        if (i < 3) step.textContent = i < count ? "✓" : String(i + 1);
+        step.textContent = i < count ? "✓" : String(i + 1);
       });
     el("progress").textContent =
-      m.credits && m.credits % 4 === 0
-        ? "4 of 4 complete · Show staff to redeem"
-        : (m.credits % 4) + " of 4 toward your next Free Gram";
+      m.credits && m.credits % 10 === 0
+        ? "10 of 10 complete · Show staff to redeem"
+        : (m.credits % 10) + " of 10 toward your next Free $20 Eighth";
     el("entry").hidden = true;
     el("card").hidden = false;
+    el("google").hidden = !m.google || !/^[a-f0-9]{64}$/.test(m.ticket);
+    if (!el("google").hidden)
+      el("google").href = endpoint + "/google/" + m.ticket;
+    else el("google").removeAttribute("href");
     el("wallet").hidden = !m.wallet || !/^[a-f0-9]{64}$/.test(m.ticket);
-    if (el("wallet").hidden) {
+    if (el("wallet").hidden && el("google").hidden) {
       el("walletHint").textContent = "";
       expires = 0;
       el("wallet").removeAttribute("href");
     } else {
       expires = Date.now() + m.validFor - 15000;
-      el("wallet").href = endpoint + "/pass/" + m.ticket + ".pkpass";
+      if (m.wallet)
+        el("wallet").href = endpoint + "/pass/" + m.ticket + ".pkpass";
     }
   } catch {
     el("restore").hidden = !!recovery;
@@ -137,13 +142,13 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden) load();
 });
 // Safari needs a direct user tap on the signed pass link.
-el("wallet").onclick = async (event) => {
+el("google").onclick = el("wallet").onclick = async (event) => {
   const hint = el("walletHint");
   if (Date.now() >= expires || busy) {
     event.preventDefault();
     hint.textContent = "Refreshing your Wallet link…";
     if (!busy) await load();
-    if (!el("wallet").hidden && !el("card").hidden)
+    if (!el("card").hidden)
       hint.textContent =
         Date.now() < expires
           ? "Tap the badge again to open your pass."
@@ -151,7 +156,9 @@ el("wallet").onclick = async (event) => {
     return;
   }
   hint.textContent =
-    "Tap Add in Apple Wallet. If the pass didn’t open, try again in Safari.";
+    event.currentTarget.id === "google"
+      ? "Follow the prompts in Google Wallet."
+      : "Tap Add in Apple Wallet. If the pass didn’t open, try again in Safari.";
 };
 load();
 el("restoreButton").onclick = () => load();
