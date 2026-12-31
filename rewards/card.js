@@ -83,7 +83,8 @@ async function load(join = false, claim = false) {
       scalable: true,
     });
     el("member").textContent = m.nickname;
-    el("reminderRow").hidden = el("reminderInfo").hidden = !m.wallet;
+    el("reminderRow").hidden = el("reminderInfo").hidden =
+      !m.wallet && !m.google;
     el("reminders").checked = !!m.reminders;
     el("code").textContent = m.code;
     el("claimed").textContent =
@@ -103,7 +104,7 @@ async function load(join = false, claim = false) {
       });
     el("progress").textContent =
       m.credits && m.credits % 10 === 0
-        ? "10 of 10 complete · Show staff to redeem"
+        ? "10 of 10 complete · Redeem now or save for later"
         : (m.credits % 10) + " of 10 toward your next Free $20 Eighth";
     el("entry").hidden = true;
     el("card").hidden = false;
