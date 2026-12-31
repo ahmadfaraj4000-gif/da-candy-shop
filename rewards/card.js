@@ -96,7 +96,7 @@ async function load(join = false, claim = false) {
         ? " Free $20 Eighth available"
         : " Free $20 Eighths available");
     const count = m.credits && m.credits % 10 === 0 ? 10 : m.credits % 10;
-    el("steps").src = "./step" + count + ".png?v=burn2";
+    el("steps").src = "./step" + count + ".png?v=burn3";
     el("join").reset();
     el("progress").textContent =
       m.credits && m.credits % 10 === 0
